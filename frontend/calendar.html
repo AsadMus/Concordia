@@ -7,13 +7,18 @@
     <title>Calendar - ConChordia</title>
     <link rel="stylesheet" href="style.css">
     <script src="js/api.js"></script>
+    <script>
+        api.requireLogin();
+    </script>
 </head>
 <body>
     <div class="sidebar">
         <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
         <div class="logo">
             <img src="images/logo.png" alt="ConChordia Logo">
         </div>
+
         <nav>
             <a href="dashboard.html">Dashboard</a>
             <a href="artist-profile.html">Artist Profile</a>
@@ -38,6 +43,7 @@
         <section class="dashboard-card">
             <div class="calendar-header">
                 <h2 id="monthTitle"></h2>
+
                 <div class="calendar-buttons">
                     <button class="calendar-btn" id="prevMonth">←</button>
                     <button class="calendar-btn" id="todayButton">Today</button>
@@ -46,46 +52,83 @@
                 </div>
             </div>
 
-            <div class="calendar-filters">
+            <div class="calendar-filters" id="artistCategoryFilters">
                 <label>
                     <input type="checkbox" class="event-filter" value="Booking" checked>
                     Bookings
                 </label>
+
                 <label>
                     <input type="checkbox" class="event-filter" value="Project Deadline" checked>
                     Project Deadlines
                 </label>
+
                 <label>
                     <input type="checkbox" class="event-filter" value="Opportunity" checked>
                     Opportunities
                 </label>
+
                 <label>
                     <input type="checkbox" class="event-filter" value="Personal" checked>
                     Personal
                 </label>
             </div>
 
+            <details class="manager-calendar-filter" id="managerCalendarFilter" hidden>
+                <summary id="managerCalendarTitle">Select Calendars</summary>
+
+                <div class="manager-calendar-options">
+                    <label class="manager-calendar-option">
+                        <input type="checkbox" id="selectAllCalendars" checked>
+                        Select All
+                    </label>
+
+                    <div class="manager-calendar-divider"></div>
+
+                    <label class="manager-calendar-option">
+                        <input type="checkbox"
+                               class="calendar-owner-filter"
+                               value="personal"
+                               checked>
+
+                        <span class="calendar-owner-color"
+                              style="background-color: #8536b6;"></span>
+
+                        Personal
+                    </label>
+
+                    <div id="artistCalendarOptions"></div>
+                </div>
+            </details>
+
             <details class="calendar-category-settings">
                 <summary>Customize Calendar Colors</summary>
+
                 <div class="calendar-category-colors">
                     <label class="calendar-category-color">
                         <input type="color" data-category="Booking">
                         Bookings
                     </label>
+
                     <label class="calendar-category-color">
                         <input type="color" data-category="Project Deadline">
                         Project Deadlines
                     </label>
+
                     <label class="calendar-category-color">
                         <input type="color" data-category="Opportunity">
                         Opportunities
                     </label>
+
                     <label class="calendar-category-color">
                         <input type="color" data-category="Personal">
                         Personal
                     </label>
                 </div>
-                <button type="button" class="calendar-btn calendar-category-reset" id="resetCategoryColors">
+
+                <button type="button"
+                        class="calendar-btn calendar-category-reset"
+                        id="resetCategoryColors">
                     Reset Default Colors
                 </button>
             </details>
@@ -101,6 +144,7 @@
 
             <section class="dashboard-card" id="eventFormCard" hidden>
                 <h2 id="eventFormTitle">Add Event</h2>
+
                 <form class="calendar-form" id="eventForm">
                     <label for="eventName">Event Name *</label>
                     <input type="text" id="eventName" required>
@@ -118,15 +162,30 @@
                     <input type="time" id="eventTime">
 
                     <label for="eventLocation">Location</label>
-                    <input type="text" id="eventLocation" placeholder="Venue or location">
+                    <input type="text"
+                           id="eventLocation"
+                           placeholder="Venue or location">
 
                     <label for="eventNotes">Notes</label>
-                    <textarea id="eventNotes" rows="4" placeholder="Additional event details"></textarea>
+                    <textarea id="eventNotes"
+                              rows="4"
+                              placeholder="Additional event details"></textarea>
 
                     <div class="calendar-form-actions">
-                        <button type="submit" class="calendar-btn">Save Event</button>
-                        <button type="button" class="calendar-btn" id="cancelEvent">Cancel</button>
-                        <button type="button" class="calendar-btn calendar-delete" id="deleteEvent" hidden>
+                        <button type="submit" class="calendar-btn">
+                            Save Event
+                        </button>
+
+                        <button type="button"
+                                class="calendar-btn"
+                                id="cancelEvent">
+                            Cancel
+                        </button>
+
+                        <button type="button"
+                                class="calendar-btn calendar-delete"
+                                id="deleteEvent"
+                                hidden>
                             Delete Event
                         </button>
                     </div>
@@ -144,8 +203,25 @@
     </main>
 
     <script>
+
     const $ = id => document.getElementById(id);
 
+    /* Identify account type */
+    const accountType = localStorage.getItem("conchordiaAccountType");
+    const isManager = accountType === "manager";
+
+    /* Display calendar filters */
+    function setupCalendarFilters() {
+        $("artistCategoryFilters").hidden = isManager;
+        $("managerCalendarFilter").hidden = !isManager;
+
+        document.querySelector(".calendar-category-settings").hidden =
+            isManager;
+    }
+
+    setupCalendarFilters();
+
+    /* Sidebar toggle */
     $("sidebarToggle").onclick = () => {
         document.querySelector(".sidebar").classList.toggle("collapsed");
     };
@@ -156,6 +232,7 @@
     const eventFormCard = $("eventFormCard");
     const calendarMessage = $("calendarMessage");
 
+    /* Default category colors */
     const defaultColors = {
         "Booking": "#176c8d",
         "Project Deadline": "#9b315f",
@@ -163,39 +240,69 @@
         "Personal": "#416a38"
     };
 
+    const personalCalendarColor = "#8536b6";
+
+    const artistCalendarColors = [
+        "#176c8d",
+        "#b45309",
+        "#9b315f",
+        "#416a38",
+        "#4056a1",
+        "#a83279",
+        "#147d76",
+        "#78542c"
+    ];
+
     function validColor(color) {
         return typeof color === "string" &&
             /^#[0-9a-fA-F]{6}$/.test(color);
     }
 
+    /* Load saved category colors */
     function loadCategoryColors() {
         try {
             const saved = JSON.parse(
                 localStorage.getItem("conchordiaCategoryColors") || "{}"
             );
+
             const colors = { ...defaultColors };
+
             for (const category of Object.keys(defaultColors)) {
                 if (validColor(saved[category])) {
                     colors[category] = saved[category];
                 }
             }
+
             return colors;
+
         } catch {
             return { ...defaultColors };
         }
     }
 
+    /* Calendar data */
     let categoryColors = loadCategoryColors();
     let events = [];
     let projects = [];
     let opportunities = [];
     let transactions = [];
+
+    let managedArtists = [];
+    let managedArtistEvents = [];
+
     let editingId = null;
 
     const today = new Date();
-    let currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+
+    let currentMonth = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        1
+    );
+
     let selectedDate = dateKey(today);
 
+    /* Format calendar dates */
     function dateKey(date) {
         return [
             date.getFullYear(),
@@ -206,12 +313,15 @@
 
     function displayDate(value) {
         if (!value) return "—";
+
         const parts = value.split("-");
+
         return parts.length === 3
             ? `${parts[1]}/${parts[2]}/${parts[0]}`
             : value;
     }
 
+    /* Format calendar times */
     function formatTime12(time) {
         if (!time) return "";
 
@@ -225,36 +335,54 @@
     function dateFromDatabase(value) {
         if (!value) return "";
 
-        // PostgreSQL timestamps are converted to the user's local date.
         const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? "" : dateKey(date);
+
+        return Number.isNaN(date.getTime())
+            ? ""
+            : dateKey(date);
     }
 
     function timeFromDatabase(value) {
         if (!value) return "";
+
         const date = new Date(value);
+
         if (Number.isNaN(date.getTime())) return "";
+
         return [
             String(date.getHours()).padStart(2, "0"),
             String(date.getMinutes()).padStart(2, "0")
         ].join(":");
     }
 
+    /* Convert bookings into calendar events */
     function bookingToEvent(booking) {
+        const startsAt = booking.startsAt || booking.starts_at;
+
         return {
             id: booking.id,
             name: booking.title,
             title: booking.title,
             category: booking.category || "Booking",
-            date: dateFromDatabase(booking.startsAt),
-            time: timeFromDatabase(booking.startsAt),
-            location: booking.venueName || booking.venueCity || "",
+            date: dateFromDatabase(startsAt),
+            time: timeFromDatabase(startsAt),
+
+            location:
+                booking.venueName ||
+                booking.venue_name ||
+                booking.venueCity ||
+                booking.venue_city ||
+                "",
+
             notes: booking.notes || "",
             source: "calendar",
-            original: booking
+            original: booking,
+            ownerId: "personal",
+            ownerName: "Personal"
         };
     }
 
+    /* Convert project deadlines into calendar events */
     function projectToEvent(project) {
         return {
             id: "project-" + project.id,
@@ -265,52 +393,112 @@
             time: "",
             location: "",
             notes: project.notes || "",
-            source: "project"
+            source: "project",
+            ownerId: "personal",
+            ownerName: "Personal"
         };
     }
 
+    /* Convert opportunities into calendar events */
     function opportunityToEvent(opportunity) {
         return {
             id: "opportunity-" + opportunity.id,
-            name: opportunity.name || opportunity.title || "Opportunity",
-            title: opportunity.name || opportunity.title || "Opportunity",
+
+            name:
+                opportunity.name ||
+                opportunity.title ||
+                "Opportunity",
+
+            title:
+                opportunity.name ||
+                opportunity.title ||
+                "Opportunity",
+
             category: "Opportunity",
             date: String(opportunity.deadline || "").slice(0, 10),
             time: "",
             location: opportunity.organization || "",
             notes: opportunity.notes || "",
-            source: "opportunity"
+            source: "opportunity",
+            ownerId: "personal",
+            ownerName: "Personal"
         };
     }
 
+    /* Convert unpaid expenses into calendar events */
     function paymentToEvent(transaction) {
-        const dueDate = transaction.dueDate || transaction.date;
+        const dueDate =
+            transaction.dueDate ||
+            transaction.due_date ||
+            transaction.date ||
+            transaction.transaction_date ||
+            "";
 
         return {
             id: "payment-" + transaction.id,
-            name: "Payment Due: " +
+
+            name:
+                "Payment Due: " +
                 (transaction.description || "Unnamed Payment") +
-                " ($" + Number(transaction.amount).toFixed(2) + ")",
+                " ($" +
+                Number(transaction.amount).toFixed(2) +
+                ")",
+
             title: transaction.description || "Payment Due",
             category: "Booking",
             date: String(dueDate).slice(0, 10),
             time: "",
             location: "",
             notes: "Unpaid expense from Revenue",
-            source: "payment"
+            source: "payment",
+            ownerId: "personal",
+            ownerName: "Personal"
         };
     }
 
+    /* Check for unpaid expenses */
+    function isUnpaidExpense(transaction) {
+        const status =
+            transaction.status ||
+            transaction.payment_status ||
+            "Pending";
+
+        const dueDate =
+            transaction.dueDate ||
+            transaction.due_date ||
+            transaction.date ||
+            transaction.transaction_date;
+
+        return (
+            transaction.kind === "expense" &&
+            !transaction.paid &&
+            ["Pending", "Overdue"].includes(status) &&
+            Boolean(dueDate)
+        );
+    }
+
+    /* Assign calendar event colors */
+    function getEventColor(event) {
+        if (isManager) {
+            return event.ownerColor || personalCalendarColor;
+        }
+
+        return categoryColors[event.category] ||
+            defaultColors.Personal;
+    }
+
+    /* Send authenticated API requests */
     async function apiRequest(path, options = {}) {
         const token = localStorage.getItem("conchordiaToken");
 
         if (!token) {
-            window.location.href = "login.html";
+            api.logout();
             throw new Error("Please log in.");
         }
 
         const response = await fetch("/api" + path, {
             ...options,
+
             headers: {
                 "Content-Type": "application/json",
                 Authorization: "Bearer " + token,
@@ -318,54 +506,363 @@
             }
         });
 
-        if (response.status === 401 || response.status === 403) {
-            localStorage.removeItem("conchordiaToken");
-            window.location.href = "login.html";
+        if (response.status === 401) {
+            api.logout();
             throw new Error("Session expired.");
         }
 
         if (!response.ok) {
             const result = await response.json().catch(() => ({}));
-            throw new Error(result.error || `Request failed (${response.status})`);
+
+            const error = new Error(
+                result.error || `Request failed (${response.status})`
+            );
+
+            error.status = response.status;
+
+            throw error;
         }
 
         if (response.status === 204) return null;
+
         return response.json();
     }
 
+
+    /* Retrieve artists from teams and collectives */
+    async function loadManagedArtists() {
+        if (!isManager) return;
+
+        const organizations = await apiRequest("/organizations");
+        const artists = new Map();
+
+        for (const organization of organizations) {
+            for (const email of organization.members || []) {
+                const key = email.toLowerCase();
+
+                if (!artists.has(key)) {
+                    artists.set(key, {
+                        id: key,
+                        email: email,
+                        name: organization.memberNames?.[email] || email,
+                        organizationIds: []
+                    });
+                }
+
+                const artist = artists.get(key);
+
+                if (!artist.organizationIds.includes(organization.id)) {
+                    artist.organizationIds.push(organization.id);
+                }
+            }
+        }
+
+        managedArtists = Array.from(artists.values())
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map((artist, index) => ({
+                ...artist,
+                color: artistCalendarColors[
+                    index % artistCalendarColors.length
+                ]
+            }));
+    }
+
+    /* Retrieve authorized artist records */
+    async function getArtistRecords(artist, category) {
+        let authorized = false;
+        const records = new Map();
+
+        for (const organizationId of artist.organizationIds) {
+            const path =
+                "/organizations/" +
+                encodeURIComponent(organizationId) +
+                "/artist/" +
+                category +
+                "?email=" +
+                encodeURIComponent(artist.email);
+
+            try {
+                const result = await apiRequest(path);
+
+                if (!["view", "edit"].includes(result.permission)) {
+                    continue;
+                }
+
+                authorized = true;
+
+                for (const record of result.records || []) {
+                    records.set(String(record.id), record);
+                }
+
+            } catch (error) {
+                if (error.status === 403 || error.status === 404) {
+                    continue;
+                }
+
+                throw error;
+            }
+        }
+
+        return {
+            authorized,
+            records: Array.from(records.values())
+        };
+    }
+
+    /* Identify the artist associated with an event */
+    function assignArtistEvent(event, artist) {
+        return {
+            ...event,
+            id: artist.id + "-" + event.source + "-" + event.id,
+            ownerId: artist.id,
+            ownerName: artist.name,
+            ownerColor: artist.color,
+            readOnly: true
+        };
+    }
+
+    /* Load authorized artist calendar events */
+    async function loadManagedArtistEvents() {
+        managedArtistEvents = [];
+
+        if (!isManager) return;
+
+        const accessibleArtists = [];
+        const artistEvents = [];
+
+        for (const artist of managedArtists) {
+            const [
+                artistBookings,
+                artistProjects,
+                artistOpportunities,
+                artistRevenue
+            ] = await Promise.all([
+                getArtistRecords(artist, "bookings"),
+                getArtistRecords(artist, "projects"),
+                getArtistRecords(artist, "opportunities"),
+                getArtistRecords(artist, "revenue")
+            ]);
+
+            const hasAccess = [
+                artistBookings,
+                artistProjects,
+                artistOpportunities,
+                artistRevenue
+            ].some(result => result.authorized);
+
+            if (!hasAccess) continue;
+
+            accessibleArtists.push(artist);
+
+            const bookingEvents = artistBookings.records
+                .map(bookingToEvent)
+                .filter(event => event.category !== "Follow-Up");
+
+            const projectEvents = artistProjects.records
+                .filter(project => project.deadline)
+                .map(projectToEvent);
+
+            const opportunityEvents = artistOpportunities.records
+                .filter(opportunity =>
+                    opportunity.deadline &&
+                    opportunity.stage !== "Rejected"
+                )
+                .map(opportunityToEvent);
+
+            const paymentEvents = artistRevenue.records
+                .filter(isUnpaidExpense)
+                .map(paymentToEvent);
+
+            const combinedEvents = [
+                ...bookingEvents,
+                ...projectEvents,
+                ...opportunityEvents,
+                ...paymentEvents
+            ];
+
+            combinedEvents.forEach(event => {
+                if (event.date) {
+                    artistEvents.push(
+                        assignArtistEvent(event, artist)
+                    );
+                }
+            });
+        }
+
+        managedArtists = accessibleArtists;
+        managedArtistEvents = artistEvents;
+    }
+
+    /* Display individual artist calendar options */
+    function renderArtistCalendarOptions() {
+        const container = $("artistCalendarOptions");
+
+        const previousSelections = new Map(
+            Array.from(
+                document.querySelectorAll(".calendar-owner-filter")
+            ).map(input => [input.value, input.checked])
+        );
+
+        container.replaceChildren();
+
+        if (!managedArtists.length) {
+            const message = document.createElement("p");
+
+            message.textContent = "No accessible artist calendars.";
+
+            container.appendChild(message);
+        }
+
+        managedArtists.forEach(artist => {
+            const label = document.createElement("label");
+
+            label.className = "manager-calendar-option";
+
+            const checkbox = document.createElement("input");
+
+            checkbox.type = "checkbox";
+            checkbox.className = "calendar-owner-filter";
+            checkbox.value = artist.id;
+
+            checkbox.checked = previousSelections.has(artist.id)
+                ? previousSelections.get(artist.id)
+                : true;
+
+            const color = document.createElement("span");
+
+            color.className = "calendar-owner-color";
+            color.style.backgroundColor = artist.color;
+
+            const name = document.createElement("span");
+
+            name.textContent = artist.name;
+
+            label.append(checkbox, color, name);
+            container.appendChild(label);
+        });
+
+        updateCalendarSelection();
+    }
+
+    /* Update the calendar dropdown title */
+    function updateCalendarSelection() {
+        const checkboxes = Array.from(
+            document.querySelectorAll(".calendar-owner-filter")
+        );
+
+        const selected = checkboxes.filter(input => input.checked);
+        const selectAll = $("selectAllCalendars");
+
+        selectAll.checked =
+            selected.length === checkboxes.length;
+
+        selectAll.indeterminate =
+            selected.length > 0 &&
+            selected.length < checkboxes.length;
+
+        $("managerCalendarTitle").textContent =
+            `Calendars (${selected.length} selected)`;
+    }
+
+    /* Retrieve selected calendar owners */
+    function visibleCalendarOwners() {
+        return Array.from(
+            document.querySelectorAll(
+                ".calendar-owner-filter:checked"
+            )
+        ).map(input => input.value);
+    }
+
+    /* Select or deselect every calendar */
+    $("selectAllCalendars").addEventListener("change", function() {
+        document.querySelectorAll(".calendar-owner-filter")
+            .forEach(input => {
+                input.checked = this.checked;
+            });
+
+        updateCalendarSelection();
+        renderCalendar();
+    });
+
+    /* Update calendar when an artist is selected */
+    $("managerCalendarFilter").addEventListener("change", event => {
+        if (!event.target.classList.contains("calendar-owner-filter")) {
+            return;
+        }
+
+        updateCalendarSelection();
+        renderCalendar();
+    });
+
+    /* Load personal calendar records */
     async function loadCalendar() {
         calendarMessage.textContent = "Loading calendar...";
 
+        managedArtistEvents = [];
+
         try {
-            // Bookings, Follow-Ups and Personal events share this table.
-            const [bookingsData, projectsData, transactionsData] = await Promise.all([
+            const [
+                bookingsData,
+                projectsData,
+                transactionsData,
+                opportunitiesData
+            ] = await Promise.all([
                 apiRequest("/bookings"),
                 apiRequest("/projects"),
-                apiRequest("/transactions")
+                apiRequest("/transactions"),
+                apiRequest("/opportunities")
             ]);
+
             events = bookingsData.map(bookingToEvent);
-            projects = projectsData;
+
+            projects = Array.isArray(projectsData)
+                ? projectsData
+                : [];
+
+            opportunities = Array.isArray(opportunitiesData)
+                ? opportunitiesData
+                : [];
+
             transactions = Array.isArray(transactionsData)
                 ? transactionsData
                 : transactionsData.transactions || [];
 
-            // Opportunities can be connected when that endpoint is ready.
-            try {
-                opportunities = await apiRequest("/opportunities");
-                if (!Array.isArray(opportunities)) opportunities = [];
-            } catch (error) {
-                console.warn("Opportunities unavailable:", error.message);
-                opportunities = [];
+            if (isManager) {
+                try {
+                    await loadManagedArtists();
+                    await loadManagedArtistEvents();
+
+                    renderArtistCalendarOptions();
+
+                } catch (error) {
+                    managedArtists = [];
+                    managedArtistEvents = [];
+
+                    renderArtistCalendarOptions();
+                    renderCalendar();
+
+                    calendarMessage.textContent =
+                        "Unable to load artist calendars: " +
+                        error.message;
+
+                    console.error(error);
+
+                    return;
+                }
             }
 
             calendarMessage.textContent = "";
+
             renderCalendar();
+
         } catch (error) {
             calendarMessage.textContent = error.message;
+
             console.error(error);
         }
     }
 
+    /* Combine personal and artist calendar events */
     function allEvents() {
         const projectEvents = projects
             .filter(project => project.deadline)
@@ -379,37 +876,53 @@
             .map(opportunityToEvent);
 
         const paymentEvents = transactions
-            .filter(transaction =>
-                transaction.kind === "expense" &&
-                !transaction.paid &&
-                ["Pending", "Overdue"].includes(
-                    transaction.status || "Pending"
-                ) &&
-                (transaction.dueDate || transaction.date)
-            )
+            .filter(isUnpaidExpense)
             .map(paymentToEvent);
 
-        return [
-            ...events.filter(event => event.category !== "Follow-Up"),
+        const personalEvents = [
+            ...events.filter(event =>
+                event.category !== "Follow-Up"
+            ),
             ...projectEvents,
             ...opportunityEvents,
             ...paymentEvents
         ];
+
+        if (isManager) {
+            return [
+                ...personalEvents,
+                ...managedArtistEvents
+            ];
+        }
+
+        return personalEvents;
     }
 
+    /* Retrieve selected artist account categories */
     function visibleCategories() {
         return Array.from(
             document.querySelectorAll(".event-filter:checked")
         ).map(input => input.value);
     }
 
+    /* Filter displayed calendar events */
     function visibleEvents() {
+        if (isManager) {
+            const owners = visibleCalendarOwners();
+
+            return allEvents().filter(event =>
+                owners.includes(event.ownerId || "personal")
+            );
+        }
+
         const categories = visibleCategories();
+
         return allEvents().filter(event =>
             categories.includes(event.category)
         );
     }
 
+    /* Assign category classes */
     function eventClass(category) {
         return {
             "Booking": "booking",
@@ -420,6 +933,8 @@
         }[category] || "personal";
     }
 
+
+    /* Render the monthly calendar */
     function renderCalendar() {
         calendarGrid.replaceChildren();
 
@@ -435,56 +950,102 @@
         ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
             .forEach(name => {
                 const header = document.createElement("div");
+
                 header.className = "calendar-day-name";
                 header.textContent = name;
+
                 calendarGrid.appendChild(header);
             });
 
         const startOffset = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const daysInMonth = new Date(
+            year,
+            month + 1,
+            0
+        ).getDate();
+
         const totalCells = Math.ceil(
             (startOffset + daysInMonth) / 7
         ) * 7;
 
         const calendarEvents = visibleEvents();
 
+        /* Create calendar day cells */
         for (let i = 0; i < totalCells; i++) {
-            const date = new Date(year, month, i - startOffset + 1);
+            const date = new Date(
+                year,
+                month,
+                i - startOffset + 1
+            );
+
             const key = dateKey(date);
 
             const day = document.createElement("button");
+
             day.type = "button";
             day.className = "calendar-day";
 
             if (date.getMonth() !== month) {
                 day.classList.add("other-month");
             }
+
             if (key === dateKey(new Date())) {
                 day.classList.add("today");
             }
+
             if (key === selectedDate) {
                 day.classList.add("selected");
             }
 
             const number = document.createElement("span");
+
             number.className = "day-number";
             number.textContent = date.getDate();
+
             day.appendChild(number);
 
+            /* Display events for each date */
             calendarEvents
                 .filter(event => event.date === key)
+                .sort((a, b) =>
+                    (a.time || "").localeCompare(b.time || "")
+                )
                 .forEach(event => {
                     const label = document.createElement("span");
-                    label.className =
-                        "calendar-event " + eventClass(event.category);
 
-                    label.textContent = event.time
+                    label.className =
+                        "calendar-event " +
+                        eventClass(event.category);
+
+                    label.style.backgroundColor =
+                        getEventColor(event);
+
+                    label.style.color = "#ffffff";
+
+                    /* Display calendar owner for managers */
+                    if (isManager) {
+                        const owner = document.createElement("span");
+
+                        owner.className = "calendar-owner-name";
+
+                        owner.textContent =
+                            event.ownerName || "Personal";
+
+                        label.appendChild(owner);
+                    }
+
+                    const eventText = document.createElement("span");
+
+                    eventText.textContent = event.time
                         ? `${formatTime12(event.time)} ${event.name}`
                         : event.name;
 
-                    label.style.backgroundColor =
-                        categoryColors[event.category] ||
-                        defaultColors.Personal;
+                    label.appendChild(eventText);
+
+                    label.title = isManager
+                        ? `${event.ownerName}: ${event.name}`
+                        : event.name;
 
                     day.appendChild(label);
                 });
@@ -500,6 +1061,7 @@
         renderSelectedDate();
     }
 
+    /* Display events for the selected date */
     function renderSelectedDate() {
         selectedDateEvents.replaceChildren();
 
@@ -514,38 +1076,109 @@
 
         if (!dayEvents.length) {
             const empty = document.createElement("p");
+
             empty.className = "calendar-empty";
-            empty.textContent = "No events scheduled for this date.";
+
+            empty.textContent =
+                "No events scheduled for this date.";
+
             selectedDateEvents.appendChild(empty);
+
             return;
         }
 
+        /* Create individual event details */
         dayEvents.forEach(event => {
             const item = document.createElement("div");
+
             item.className = "calendar-list-item";
 
             function addText(tag, content) {
                 const element = document.createElement(tag);
+
                 element.textContent = content;
+
                 item.appendChild(element);
             }
 
-            addText("h3", event.name || "Untitled Event");
-            addText("p", "Category: " + event.category);
+            addText(
+                "h3",
+                event.name || "Untitled Event"
+            );
 
+            if (isManager) {
+                addText(
+                    "p",
+                    "Calendar: " +
+                    (event.ownerName || "Personal")
+                );
+            }
+
+            addText(
+                "p",
+                "Category: " + event.category
+            );
+
+            /* Display event color */
             const indicator = document.createElement("span");
+
             indicator.style.cssText =
-                "display:inline-block;width:16px;height:16px;" +
-                "border-radius:4px;margin-bottom:8px;";
+                "display:inline-block;" +
+                "width:16px;" +
+                "height:16px;" +
+                "border-radius:4px;" +
+                "margin-bottom:8px;";
+
             indicator.style.backgroundColor =
-                categoryColors[event.category] || defaultColors.Personal;
+                getEventColor(event);
+
             item.appendChild(indicator);
 
-            if (event.time) addText("p", "Time: " + formatTime12(event.time));
-            if (event.location) addText("p", "Location: " + event.location);
-            if (event.notes) addText("p", "Notes: " + event.notes);
+            if (event.time) {
+                addText(
+                    "p",
+                    "Time: " + formatTime12(event.time)
+                );
+            }
 
-            if (["project", "opportunity", "payment"].includes(event.source)) {
+            if (event.location) {
+                addText(
+                    "p",
+                    "Location: " + event.location
+                );
+            }
+
+            if (event.notes) {
+                addText(
+                    "p",
+                    "Notes: " + event.notes
+                );
+            }
+
+            /* Prevent editing artist records from personal forms */
+            if (event.readOnly) {
+                addText(
+                    "p",
+                    "Artist calendar event"
+                );
+
+                const link = document.createElement("a");
+
+                link.href = "network.html";
+                link.textContent = "View Artist in Network";
+
+                item.appendChild(link);
+
+                selectedDateEvents.appendChild(item);
+
+                return;
+            }
+
+            /* Link imported personal events to their original pages */
+            if (
+                ["project", "opportunity", "payment"]
+                    .includes(event.source)
+            ) {
                 const sourcePages = {
                     project: "projects.html",
                     opportunity: "opportunities.html",
@@ -560,18 +1193,27 @@
 
                 const label = sourceLabels[event.source];
 
-                addText("p", "Imported from " + label);
+                addText(
+                    "p",
+                    "Imported from " + label
+                );
 
                 const link = document.createElement("a");
+
                 link.href = sourcePages[event.source];
+
                 link.textContent = "View " + label;
 
                 item.appendChild(link);
+
             } else {
+                /* Edit personal calendar events */
                 const editButton = document.createElement("button");
+
                 editButton.type = "button";
                 editButton.className = "calendar-btn";
                 editButton.textContent = "Edit";
+
                 editButton.onclick = () => openForm(event);
 
                 item.appendChild(editButton);
@@ -581,45 +1223,72 @@
         });
     }
 
+
+    /* Open the event form */
     function openForm(event = null) {
+        if (event && event.readOnly) {
+            calendarMessage.textContent =
+                "Manage artist records from the Network page.";
+
+            return;
+        }
+
         if (event && event.source !== "calendar") {
             calendarMessage.textContent =
                 "Edit imported events from their original page.";
+
             return;
         }
 
         eventForm.reset();
+
         editingId = event ? event.id : null;
 
         $("eventFormTitle").textContent =
             event ? "Edit Event" : "Add Event";
 
-        $("eventName").value = event ? event.name : "";
+        $("eventName").value =
+            event ? event.name : "";
+
         $("eventCategory").value =
             event ? event.category : "Booking";
+
         $("eventDate").value =
             event ? event.date : selectedDate;
-        $("eventTime").value = event ? event.time : "";
-        $("eventLocation").value = event ? event.location : "";
-        $("eventNotes").value = event ? event.notes : "";
+
+        $("eventTime").value =
+            event ? event.time : "";
+
+        $("eventLocation").value =
+            event ? event.location : "";
+
+        $("eventNotes").value =
+            event ? event.notes : "";
+
         $("deleteEvent").hidden = !event;
 
         eventFormCard.hidden = false;
+
         eventFormCard.scrollIntoView({
             behavior: "smooth",
             block: "start"
         });
     }
 
+    /* Close the event form */
     function closeForm() {
         eventFormCard.hidden = true;
+
         editingId = null;
+
         eventForm.reset();
     }
 
     $("addEventButton").onclick = () => openForm();
+
     $("cancelEvent").onclick = closeForm;
 
+    /* Save personal calendar events */
     eventForm.onsubmit = async function(e) {
         e.preventDefault();
 
@@ -633,33 +1302,48 @@
         if (!name || !date) {
             calendarMessage.textContent =
                 "Enter an event name and date.";
+
             return;
         }
-
-        // Convert local date/time to a PostgreSQL-compatible timestamp.
-        // A date without a time is stored at local midnight.
-        const startsAt = new Date(
-            `${date}T${time || "00:00"}:00`
-        ).toISOString();
 
         const existing = editingId
             ? events.find(event => event.id === editingId)
             : null;
 
-        const payload = {
-            title: name,
-            category,
-            startsAt,
-            venueName: location || null,
-            venueCity: existing?.original?.venueCity || null,
-            venueContactId:
-                existing?.original?.venueContactId || null,
-            status: existing?.original?.status || "Confirmed",
-            fee: existing?.original?.fee || 0,
-            notes
-        };
+        if (editingId && !existing) {
+            calendarMessage.textContent =
+                "This event cannot be edited.";
+
+            return;
+        }
+
+        const saveButton = eventForm.querySelector(
+            'button[type="submit"]'
+        );
+
+        saveButton.disabled = true;
 
         try {
+            /* Convert local time into a database timestamp */
+            const startsAt = new Date(
+                `${date}T${time || "00:00"}:00`
+            ).toISOString();
+
+            const payload = {
+                title: name,
+                category,
+                startsAt,
+                venueName: location || null,
+                venueCity: existing?.original?.venueCity || null,
+
+                venueContactId:
+                    existing?.original?.venueContactId || null,
+
+                status: existing?.original?.status || "Confirmed",
+                fee: existing?.original?.fee || 0,
+                notes
+            };
+
             calendarMessage.textContent = "Saving event...";
 
             if (editingId) {
@@ -667,6 +1351,7 @@
                     method: "PUT",
                     body: JSON.stringify(payload)
                 });
+
             } else {
                 await apiRequest("/bookings", {
                     method: "POST",
@@ -675,23 +1360,75 @@
             }
 
             selectedDate = date;
+
             const [year, month] = date.split("-").map(Number);
-            currentMonth = new Date(year, month - 1, 1);
+
+            currentMonth = new Date(
+                year,
+                month - 1,
+                1
+            );
+
+            /* Make the personal calendar visible after saving */
+            if (isManager) {
+                const personalFilter = document.querySelector(
+                    '.calendar-owner-filter[value="personal"]'
+                );
+
+                personalFilter.checked = true;
+
+                updateCalendarSelection();
+
+            } else {
+                document.querySelectorAll(".event-filter")
+                    .forEach(input => {
+                        if (input.value === category) {
+                            input.checked = true;
+                        }
+                    });
+            }
 
             closeForm();
+
             await loadCalendar();
-            calendarMessage.textContent = "Event saved successfully.";
+
+            if (!calendarMessage.textContent) {
+                calendarMessage.textContent =
+                    "Event saved successfully.";
+            }
+
         } catch (error) {
             calendarMessage.textContent = error.message;
+
             console.error(error);
+
+        } finally {
+            saveButton.disabled = false;
         }
     };
 
+    /* Delete personal calendar events */
     $("deleteEvent").onclick = async function() {
         if (!editingId) return;
+
+        const existing = events.find(
+            event => event.id === editingId
+        );
+
+        if (!existing) {
+            calendarMessage.textContent =
+                "This event cannot be deleted.";
+
+            return;
+        }
+
         if (!confirm("Are you sure you want to delete this event?")) {
             return;
         }
+
+        const deleteButton = $("deleteEvent");
+
+        deleteButton.disabled = true;
 
         try {
             await apiRequest("/bookings/" + editingId, {
@@ -699,109 +1436,176 @@
             });
 
             closeForm();
+
             await loadCalendar();
-            calendarMessage.textContent = "Event deleted.";
+
+            if (!calendarMessage.textContent) {
+                calendarMessage.textContent =
+                    "Event deleted.";
+            }
+
         } catch (error) {
             calendarMessage.textContent = error.message;
+
             console.error(error);
+
+        } finally {
+            deleteButton.disabled = false;
         }
     };
 
+    /* Navigate to the previous month */
     $("prevMonth").onclick = () => {
         currentMonth = new Date(
             currentMonth.getFullYear(),
             currentMonth.getMonth() - 1,
             1
         );
+
         renderCalendar();
     };
 
+    /* Navigate to the next month */
     $("nextMonth").onclick = () => {
         currentMonth = new Date(
             currentMonth.getFullYear(),
             currentMonth.getMonth() + 1,
             1
         );
+
         renderCalendar();
     };
 
+    /* Return to today's date */
     $("todayButton").onclick = () => {
         const now = new Date();
+
         currentMonth = new Date(
             now.getFullYear(),
             now.getMonth(),
             1
         );
+
         selectedDate = dateKey(now);
+
         renderCalendar();
     };
 
-    document.querySelectorAll(".event-filter").forEach(filter => {
-        filter.addEventListener("change", renderCalendar);
-    });
+    /* Update artist account category filters */
+    document.querySelectorAll(".event-filter")
+        .forEach(filter => {
+            filter.addEventListener(
+                "change",
+                renderCalendar
+            );
+        });
 
+    /* Save customized category colors */
     function saveCategoryColors() {
         try {
             localStorage.setItem(
                 "conchordiaCategoryColors",
                 JSON.stringify(categoryColors)
             );
+
             return true;
+
         } catch {
             calendarMessage.textContent =
                 "Unable to save calendar colors.";
+
             return false;
         }
     }
 
+    /* Update category color inputs */
     function updateColorPickers() {
-        document.querySelectorAll("[data-category]").forEach(input => {
-            input.value = categoryColors[input.dataset.category];
-        });
+        document.querySelectorAll("[data-category]")
+            .forEach(input => {
+                input.value =
+                    categoryColors[input.dataset.category];
+            });
 
-        document.querySelectorAll(".event-filter").forEach(input => {
-            input.style.setProperty(
-                "--category-color",
-                categoryColors[input.value] || defaultColors.Personal
-            );
-        });
+        document.querySelectorAll(".event-filter")
+            .forEach(input => {
+                input.style.setProperty(
+                    "--category-color",
+
+                    categoryColors[input.value] ||
+                    defaultColors.Personal
+                );
+            });
     }
 
-    document.querySelectorAll("[data-category]").forEach(input => {
-        input.addEventListener("input", function() {
-            categoryColors[this.dataset.category] = this.value;
-            saveCategoryColors();
-            updateColorPickers();
-            renderCalendar();
-        });
-    });
+    /* Change category colors */
+    document.querySelectorAll("[data-category]")
+        .forEach(input => {
+            input.addEventListener("input", function() {
+                categoryColors[this.dataset.category] =
+                    this.value;
 
+                saveCategoryColors();
+
+                updateColorPickers();
+
+                renderCalendar();
+            });
+        });
+
+    /* Restore default category colors */
     $("resetCategoryColors").onclick = () => {
         categoryColors = { ...defaultColors };
+
         if (saveCategoryColors()) {
             updateColorPickers();
+
             renderCalendar();
+
             calendarMessage.textContent =
                 "Default calendar colors restored.";
         }
     };
 
-    // Export displayed categories as an .ics calendar file.
+    /* Format calendar export text */
     function escapeICS(value) {
         return String(value || "")
             .replace(/\\/g, "\\\\")
-            .replace(/\r?\n/g, "\\n")
+            .replace(/\r\n|\r|\n/g, "\\n")
             .replace(/,/g, "\\,")
             .replace(/;/g, "\\;");
     }
 
+    /* Format calendar export timestamps */
+    function formatICSTimestamp(date) {
+        return date.toISOString()
+            .replace(/[-:]/g, "")
+            .replace(/\.\d{3}/, "");
+    }
+
+    /* Export selected calendars */
     function exportCalendar() {
         const calendarEvents = visibleEvents()
             .filter(event => event.date);
 
         if (!calendarEvents.length) {
-            calendarMessage.textContent = "No events to export.";
+            calendarMessage.textContent =
+                "No events to export.";
+
             return;
+        }
+
+        const includesArtistEvents = calendarEvents.some(
+            event => event.readOnly
+        );
+
+        if (includesArtistEvents) {
+            const approved = confirm(
+                "This export includes artist calendar records. " +
+                "The exported file will contain their event details. " +
+                "Continue?"
+            );
+
+            if (!approved) return;
         }
 
         const lines = [
@@ -811,61 +1615,108 @@
             "CALSCALE:GREGORIAN"
         ];
 
-        const timestamp = new Date()
-            .toISOString()
-            .replace(/[-:]/g, "")
-            .replace(/\.\d{3}/, "");
+        const timestamp = formatICSTimestamp(new Date());
 
         calendarEvents.forEach(event => {
             const date = event.date.replace(/-/g, "");
-            const title = event.name || event.title || "Event";
-            let start, end;
 
+            let title =
+                event.name ||
+                event.title ||
+                "Event";
+
+            if (isManager) {
+                title =
+                    (event.ownerName || "Personal") +
+                    ": " +
+                    title;
+            }
+
+            let start;
+            let end;
+
+            /* Export timed events */
             if (event.time) {
-                start = date + "T" +
-                    event.time.replace(":", "") + "00";
-
-                const [year, month, day] =
-                    event.date.split("-").map(Number);
-                const [hour, minute] =
-                    event.time.split(":").map(Number);
-
-                const endDate = new Date(
-                    year, month - 1, day, hour + 1, minute
+                const startDate = new Date(
+                    `${event.date}T${event.time}:00`
                 );
 
-                end = dateKey(endDate).replace(/-/g, "") +
-                    "T" +
-                    String(endDate.getHours()).padStart(2, "0") +
-                    String(endDate.getMinutes()).padStart(2, "0") +
-                    "00";
+                const endDate = new Date(
+                    startDate.getTime() + 60 * 60 * 1000
+                );
+
+                start = formatICSTimestamp(startDate);
+                end = formatICSTimestamp(endDate);
+
             } else {
+                /* Export all-day events */
                 start = date;
+
                 const [year, month, day] =
                     event.date.split("-").map(Number);
+
                 end = dateKey(
-                    new Date(year, month - 1, day + 1)
+                    new Date(
+                        year,
+                        month - 1,
+                        day + 1
+                    )
                 ).replace(/-/g, "");
             }
 
+            const uniqueId = encodeURIComponent(
+                (event.ownerId || "personal") +
+                "-" +
+                event.source +
+                "-" +
+                event.id
+            );
+
             lines.push("BEGIN:VEVENT");
-            lines.push("UID:" + String(event.id) + "@conchordia");
+
+            lines.push(
+                "UID:" + uniqueId + "@conchordia"
+            );
+
             lines.push("DTSTAMP:" + timestamp);
 
             if (event.time) {
                 lines.push("DTSTART:" + start);
                 lines.push("DTEND:" + end);
+
             } else {
                 lines.push("DTSTART;VALUE=DATE:" + start);
                 lines.push("DTEND;VALUE=DATE:" + end);
             }
 
-            lines.push("SUMMARY:" + escapeICS(title));
-            lines.push("DESCRIPTION:" + escapeICS(
-                event.category +
-                (event.notes ? "\n" + event.notes : "")
-            ));
-            lines.push("LOCATION:" + escapeICS(event.location));
+            lines.push(
+                "SUMMARY:" + escapeICS(title)
+            );
+
+            let description = event.category;
+
+            if (isManager) {
+                description =
+                    "Calendar: " +
+                    (event.ownerName || "Personal") +
+                    "\nCategory: " +
+                    event.category;
+            }
+
+            if (event.notes) {
+                description += "\n" + event.notes;
+            }
+
+            lines.push(
+                "DESCRIPTION:" +
+                escapeICS(description)
+            );
+
+            lines.push(
+                "LOCATION:" +
+                escapeICS(event.location)
+            );
+
             lines.push("END:VEVENT");
         });
 
@@ -873,29 +1724,50 @@
 
         const blob = new Blob(
             [lines.join("\r\n") + "\r\n"],
-            { type: "text/calendar;charset=utf-8" }
+            {
+                type: "text/calendar;charset=utf-8"
+            }
         );
 
         const url = URL.createObjectURL(blob);
+
         const link = document.createElement("a");
+
         link.href = url;
-        link.download = "ConChordia-Calendar.ics";
+
+        link.download = isManager
+            ? "ConChordia-Manager-Calendar.ics"
+            : "ConChordia-Calendar.ics";
 
         document.body.appendChild(link);
+
         link.click();
+
         link.remove();
 
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 1000);
+
         calendarMessage.textContent =
             "Calendar exported successfully.";
     }
 
     $("exportButton").onclick = exportCalendar;
 
+    /* Initialize the calendar */
     updateColorPickers();
-    loadCalendar();
-    </script>
-    <script src="js/profile-dropdown.js"></script>
 
+    if (isManager) {
+        updateCalendarSelection();
+    }
+
+    renderCalendar();
+
+    loadCalendar();
+
+    </script>
+
+    <script src="js/profile-dropdown.js"></script>
 </body>
 </html>

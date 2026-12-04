@@ -2,17 +2,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Network | ConChordia</title>
-<link rel="stylesheet" href="style.css">
-<script src="js/api.js"></script>
-<script>api.requireLogin();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network | ConChordia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/api.js"></script>
+    <script>api.requireLogin();</script>
+
 </head>
+
 <body>
+
 <div class="sidebar">
-    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
-    <div class="logo"><img src="images/logo.png" alt="ConChordia"></div>
+    <button class="sidebar-toggle" id="sidebarToggle" type="button">☰</button>
+
+    <div class="logo">
+        <img src="images/logo.png" alt="ConChordia">
+    </div>
+
     <nav>
         <a href="dashboard.html">Dashboard</a>
         <a href="artist-profile.html">Artist Profile</a>
@@ -25,7 +32,9 @@
         <a href="settings.html">Settings</a>
     </nav>
 </div>
+
 <main class="main-content">
+
     <header class="topbar">
         <div>
             <h1>Network</h1>
@@ -34,83 +43,181 @@
     </header>
 
     <section class="network-stats">
-        <div class="network-stat"><span>People</span><strong id="statPeople">0</strong></div>
-        <div class="network-stat"><span>Connections</span><strong id="statConnections">0</strong></div>
-        <div class="network-stat"><span>Direct Contacts</span><strong id="statDirect">0</strong></div>
-        <div class="network-stat"><span>Indirect Reach</span><strong id="statIndirect">0</strong></div>
+
+        <div class="network-stat">
+            <span>People</span>
+            <strong id="statPeople">0</strong>
+        </div>
+
+        <div class="network-stat">
+            <span>Connections</span>
+            <strong id="statConnections">0</strong>
+        </div>
+
+        <div class="network-stat">
+            <span>Direct Contacts</span>
+            <strong id="statDirect">0</strong>
+        </div>
+
+        <div class="network-stat">
+            <span>Indirect Reach</span>
+            <strong id="statIndirect">0</strong>
+        </div>
+
     </section>
 
     <section class="network-organizations">
+
         <div class="network-org-heading">
+
             <div>
                 <h2>Teams & Collectives</h2>
                 <p id="roleDescription"></p>
             </div>
+
             <span id="accountRoleBadge"></span>
+
         </div>
 
         <div id="artistPanel" hidden>
+
             <div class="network-org-card">
+
                 <h3>Join a Team or Collective</h3>
-                <p>Enter the invitation code provided by your manager or collective owner.</p>
+
+                <p>
+                    Enter the invitation code provided by your
+                    manager or collective owner.
+                </p>
+
                 <form id="joinArtistForm" class="network-org-form">
+
                     <label for="artistCode">Invitation Code</label>
+
                     <div class="network-org-inline">
-                        <input id="artistCode" placeholder="CC-XXXXXXXX" maxlength="11" required>
-                        <button class="network-primary" type="submit">Join</button>
+
+                        <input id="artistCode"
+                               placeholder="CC-XXXXXXXX"
+                               maxlength="11"
+                               required>
+
+                        <button class="network-primary" type="submit">
+                            Join
+                        </button>
+
                     </div>
+
                 </form>
+
             </div>
+
             <div class="network-org-card">
+
                 <h3>My Memberships</h3>
+
                 <div id="artistMemberships"></div>
+
             </div>
+
         </div>
 
         <div id="managerPanel" hidden>
+
             <div class="network-org-card" id="createOrgCard">
+
                 <h3>Create Organization</h3>
+
                 <form id="createOrgForm" class="network-org-form">
+
                     <label for="orgName">Organization Name</label>
-                    <input id="orgName" placeholder="Enter organization name" maxlength="100" required>
+
+                    <input id="orgName"
+                           placeholder="Enter organization name"
+                           maxlength="100"
+                           required>
+
                     <label for="orgType">Organization Type</label>
+
                     <select id="orgType">
                         <option value="team">Management Team</option>
                         <option value="collective">Artist Collective</option>
                     </select>
-                    <button class="network-primary" type="submit">Create Organization</button>
+
+                    <button class="network-primary" type="submit">
+                        Create Organization
+                    </button>
+
                 </form>
+
             </div>
+
             <div class="network-org-card">
+
                 <h3>Join a Collective as Administrator</h3>
-                <p>Enter an administrator invitation code from the collective owner.</p>
+
+                <p>
+                    Enter an administrator invitation code
+                    from the collective owner.
+                </p>
+
                 <form id="joinAdminForm" class="network-org-form">
+
                     <label for="adminJoinCode">Administrator Code</label>
+
                     <div class="network-org-inline">
-                        <input id="adminJoinCode" placeholder="CC-XXXXXXXX" maxlength="11" required>
-                        <button class="network-primary" type="submit">Join as Admin</button>
+
+                        <input id="adminJoinCode"
+                               placeholder="CC-XXXXXXXX"
+                               maxlength="11"
+                               required>
+
+                        <button class="network-primary" type="submit">
+                            Join as Admin
+                        </button>
+
                     </div>
+
                 </form>
+
             </div>
+
             <div class="network-org-card">
+
                 <h3>My Organizations</h3>
+
                 <div id="managerOrganizations"></div>
+
             </div>
+
         </div>
+
         <p id="organizationStatus" role="status"></p>
+
     </section>
 
     <section class="network-workspace">
+
         <div class="network-graph-panel">
+
             <div class="network-toolbar">
+
                 <div>
                     <h2>Professional Connection Web</h2>
                     <p>Visualize existing relationships and recorded introductions.</p>
                 </div>
-                <button class="network-primary" id="addConnectionBtn">+ Record Connection</button>
+
+                <button class="network-primary" id="addConnectionBtn">
+                    + Record Connection
+                </button>
+
             </div>
+
             <div class="network-search-row">
-                <input type="search" id="networkSearch" placeholder="Search people by name or role...">
+
+                <input type="search"
+                       id="networkSearch"
+                       placeholder="Search people by name or role...">
+
                 <select id="networkFilter">
                     <option value="">All Relationships</option>
                     <option value="New">New</option>
@@ -118,117 +225,258 @@
                     <option value="Active">Active</option>
                     <option value="Frequent">Frequent</option>
                 </select>
+
             </div>
+
             <div class="network-canvas">
-                <svg id="networkSVG" viewBox="0 0 1000 650" aria-label="Professional connection web">
+
+                <svg id="networkSVG"
+                     viewBox="0 0 1000 650"
+                     aria-label="Professional connection web">
+
                     <g id="networkViewport">
                         <g id="networkEdges"></g>
                         <g id="networkNodes"></g>
                     </g>
+
                 </svg>
+
                 <div class="network-zoom">
+
                     <button id="zoomIn" aria-label="Zoom in">+</button>
+
                     <button id="zoomOut" aria-label="Zoom out">−</button>
+
                     <button id="zoomReset" aria-label="Reset view">⟲</button>
+
                 </div>
-                <div class="network-hint">Scroll to zoom · Drag background to pan · Drag people to move</div>
+
+                <div class="network-hint">
+                    Scroll to zoom · Drag background to pan · Drag people to move
+                </div>
+
             </div>
+
             <div class="network-legend">
-                <span><i class="network-key self"></i> You</span>
-                <span><i class="network-key person"></i> Contact</span>
-                <span><i class="network-key direct"></i> Relationship</span>
-                <span><i class="network-key path"></i> Introduction Trail</span>
+
+                <span>
+                    <i class="network-key self"></i> You
+                </span>
+
+                <span>
+                    <i class="network-key person"></i> Contact
+                </span>
+
+                <span>
+                    <i class="network-key direct"></i> Relationship
+                </span>
+
+                <span>
+                    <i class="network-key path"></i> Introduction Trail
+                </span>
+
             </div>
+
         </div>
 
         <aside class="network-side-panel">
+
             <section class="network-side-card">
+
                 <h2>Trace Connection History</h2>
+
                 <p>See how a person became part of your network.</p>
+
                 <label for="pathTarget">Select a person</label>
-                <select id="pathTarget"><option value="">Select a person</option></select>
-                <button class="network-primary network-full" id="findPathBtn">Trace Connection</button>
-                <div class="network-path-result" id="pathResult">Select someone to view their introduction history.</div>
-                <button class="network-secondary network-full" id="clearPathBtn">Clear Highlight</button>
+
+                <select id="pathTarget">
+                    <option value="">Select a person</option>
+                </select>
+
+                <button class="network-primary network-full"
+                        id="findPathBtn">
+                    Trace Connection
+                </button>
+
+                <div class="network-path-result" id="pathResult">
+                    Select someone to view their introduction history.
+                </div>
+
+                <button class="network-secondary network-full"
+                        id="clearPathBtn">
+                    Clear Highlight
+                </button>
+
             </section>
+
             <section class="network-side-card">
+
                 <h2>Person Details</h2>
-                <div class="network-person-details" id="personDetails">Select a person in the web.</div>
+
+                <div class="network-person-details" id="personDetails">
+                    Select a person in the web.
+                </div>
+
             </section>
+
             <section class="network-side-card">
+
                 <h2>Connection History</h2>
+
                 <div class="network-connection-list" id="connectionList"></div>
+
             </section>
+
         </aside>
+
     </section>
 
     <div class="network-modal-overlay" id="connectionModal" hidden>
-        <div class="network-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="network-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="modalTitle">
+
             <div class="network-modal-header">
+
                 <h2 id="modalTitle">Record Connection</h2>
-                <button class="network-close" id="closeModal" aria-label="Close">×</button>
+
+                <button class="network-close"
+                        id="closeModal"
+                        aria-label="Close">
+                    ×
+                </button>
+
             </div>
+
             <form id="connectionForm">
-                <label for="connectionFrom">Person 1 / Introducer</label>
+
+                <label for="connectionFrom">
+                    Person 1 / Introducer
+                </label>
+
                 <select id="connectionFrom" required></select>
-                <label for="connectionTo">Person 2 / Person Introduced</label>
+
+                <label for="connectionTo">
+                    Person 2 / Person Introduced
+                </label>
+
                 <select id="connectionTo" required></select>
+
                 <label for="connectionType">Connection Type</label>
+
                 <select id="connectionType">
                     <option value="Introduced">Introduced</option>
                     <option value="Met Directly">Met Directly</option>
                 </select>
-                <label for="connectionStrength">Relationship Strength</label>
+
+                <label for="connectionStrength">
+                    Relationship Strength
+                </label>
+
                 <select id="connectionStrength">
                     <option value="New">New</option>
                     <option value="Warm">Warm</option>
                     <option value="Active">Active</option>
                     <option value="Frequent">Frequent</option>
                 </select>
+
                 <label for="connectionDate">Date Connected</label>
+
                 <input type="date" id="connectionDate">
+
                 <label for="connectionNotes">Connection History</label>
-                <textarea id="connectionNotes" placeholder="Describe how the introduction happened."></textarea>
+
+                <textarea id="connectionNotes"
+                          placeholder="Describe how the introduction happened."></textarea>
+
                 <div class="network-modal-actions">
-                    <button type="button" class="network-danger" id="deleteConnectionBtn" hidden>Delete</button>
-                    <button type="button" class="network-secondary" id="cancelModal">Cancel</button>
-                    <button type="submit" class="network-primary">Save Connection</button>
+
+                    <button type="button"
+                            class="network-danger"
+                            id="deleteConnectionBtn"
+                            hidden>
+                        Delete
+                    </button>
+
+                    <button type="button"
+                            class="network-secondary"
+                            id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="network-primary">
+                        Save Connection
+                    </button>
+
                 </div>
+
             </form>
+
         </div>
+
     </div>
+
     <p id="networkStatus" class="network-status" role="status"></p>
+
 </main>
 
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-const NS = "http://www.w3.org/2000/svg";
-const CONNECTIONS_KEY = "conchordiaNetworkConnections";
-const POSITIONS_KEY = "conchordiaNetworkPositions";
-let organizationData = [];
-const COLORS = {New:"#b88b55",Warm:"#e0aa4f",Active:"#59bd9a",Frequent:"#d38aff"};
-let people = [], connections = [], positions = {};
-let selectedId = null, editingId = null, highlightedPath = [];
-let view = {x:0,y:0,scale:1}, dragging = null;
 
-function read(key,fallback) {
-    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-    catch { return fallback; }
+
+/* Network variables */
+const $ = id => document.getElementById(id);
+
+const NS = "http://www.w3.org/2000/svg";
+const POSITIONS_KEY = "conchordiaNetworkPositions";
+
+const COLORS = {
+    New: "#b88b55",
+    Warm: "#e0aa4f",
+    Active: "#59bd9a",
+    Frequent: "#d38aff"
+};
+
+let organizationData = [];
+
+let people = [];
+let connections = [];
+let positions = {};
+
+let selectedId = null;
+let editingId = null;
+let highlightedPath = [];
+
+let view = {
+    x: 0,
+    y: 0,
+    scale: 1
+};
+
+let dragging = null;
+
+
+/* Reads data saved in the browser */
+function read(key, fallback) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+        return fallback;
+    }
 }
-function readArray(key) {
-    const value = read(key,[]);
-    return Array.isArray(value) ? value : [];
+
+function save(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
 }
-function save(key,value) {
-    localStorage.setItem(key,JSON.stringify(value));
-}
-function id() {
-    return crypto.randomUUID();
-}
+
+
+/* Gets the current account and role */
 function account() {
-    return read("conchordiaAccount",{});
+    return read("conchordiaAccount", {});
 }
+
 function accountRole() {
     const user = account();
 
@@ -237,43 +485,58 @@ function accountRole() {
         localStorage.getItem("conchordiaAccountType") ||
         (user.role === "manager" ? "manager" : "artist");
 }
+
 function accountId() {
-    return String(account().email || "").trim().toLowerCase();
+    return String(account().email || "")
+        .trim()
+        .toLowerCase();
 }
+
+
+/* Displays organization messages */
 function status(message) {
     $("organizationStatus").textContent = message;
 }
-function element(tag,text,cls) {
+
+
+/* Creates HTML elements using JavaScript */
+function element(tag, text, cls) {
     const node = document.createElement(tag);
-    if(text !== undefined) node.textContent = text;
-    if(cls) node.className = cls;
+
+    if (text !== undefined) {
+        node.textContent = text;
+    }
+
+    if (cls) {
+        node.className = cls;
+    }
+
     return node;
 }
-function action(parent,label,callback,cls="network-secondary") {
-    const button = element("button",label,cls);
+
+
+/* Creates buttons and connects them to functions */
+function action(parent, label, callback, cls = "network-secondary") {
+    const button = element("button", label, cls);
+
     button.type = "button";
     button.onclick = callback;
+
     parent.appendChild(button);
+
     return button;
 }
-function organizations() {
-    return organizationData;
-}
+
+
+/* Loads organizations from the backend */
 async function loadOrganizations() {
     organizationData = await api.get("/organizations");
+
     renderOrganizations();
 }
-function code(used) {
-    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let result;
-    do {
-        const bytes = new Uint32Array(8);
-        crypto.getRandomValues(bytes);
-        result = "CC-" + Array.from(bytes,n => alphabet[n % alphabet.length]).join("");
-    } while(used.has(result));
-    used.add(result);
-    return result;
-}
+
+
+/* Creates a management team or collective */
 async function createOrganization(event) {
     event.preventDefault();
 
@@ -283,16 +546,24 @@ async function createOrganization(event) {
     if (!name) return;
 
     try {
-        await api.post("/organizations", { name, type });
+        await api.post("/organizations", {
+            name,
+            type
+        });
 
         $("createOrgForm").reset();
+
         await loadOrganizations();
 
         status("Organization created.");
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Joins an organization as an artist */
 async function joinArtist(event) {
     event.preventDefault();
 
@@ -305,13 +576,18 @@ async function joinArtist(event) {
         });
 
         $("joinArtistForm").reset();
+
         await loadOrganizations();
 
         status(result.message);
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Joins a collective as an administrator */
 async function joinAdmin(event) {
     event.preventDefault();
 
@@ -324,13 +600,18 @@ async function joinAdmin(event) {
         });
 
         $("joinAdminForm").reset();
+
         await loadOrganizations();
 
         status(result.message);
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Leaves an organization */
 async function leaveOrganization(orgId) {
     try {
         await api.del("/organizations/" + orgId + "/leave");
@@ -338,10 +619,14 @@ async function leaveOrganization(orgId) {
         await loadOrganizations();
 
         status("Organization left successfully.");
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Removes an artist or administrator */
 async function removeMember(orgId, memberId, kind) {
     if (!confirm("Remove this member?")) return;
 
@@ -355,10 +640,14 @@ async function removeMember(orgId, memberId, kind) {
         await loadOrganizations();
 
         status("Member removed.");
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Changes an organization name */
 async function renameOrganization(orgId, oldName) {
     const name = prompt("Enter new organization name:", oldName);
 
@@ -370,23 +659,36 @@ async function renameOrganization(orgId, oldName) {
         });
 
         await loadOrganizations();
+
         status("Organization renamed.");
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Deletes an organization and its memberships */
 async function deleteOrganization(orgId, name) {
-    if (!confirm("Permanently delete " + name + "? All memberships will be removed.")) return;
+    if (!confirm(
+        "Permanently delete " + name +
+        "? All memberships will be removed."
+    )) return;
 
     try {
         await api.del("/organizations/" + orgId);
 
         await loadOrganizations();
+
         status("Organization deleted.");
+
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Manages artist sharing permissions */
 async function managePermissions(orgId, artistEmail, artistName) {
     try {
         const permissions = await api.get(
@@ -411,6 +713,7 @@ async function managePermissions(orgId, artistEmail, artistName) {
         const form = element("form");
         const selects = {};
 
+        /* Creates a permission dropdown for each category */
         Object.entries(categories).forEach(([key, label]) => {
             form.appendChild(element("label", label));
 
@@ -422,25 +725,38 @@ async function managePermissions(orgId, artistEmail, artistName) {
                 ["edit", "View and Edit"]
             ].forEach(([value, text]) => {
                 const option = element("option", text);
+
                 option.value = value;
+
                 select.appendChild(option);
             });
 
             select.value = permissions[key] || "none";
             selects[key] = select;
+
             form.appendChild(select);
         });
 
-        const buttons = element("div", undefined, "network-modal-actions");
+        const buttons = element(
+            "div",
+            undefined,
+            "network-modal-actions"
+        );
 
         action(buttons, "Cancel", () => overlay.remove());
 
-        const saveButton = element("button", "Save Permissions", "network-primary");
-        saveButton.type = "submit";
-        buttons.appendChild(saveButton);
+        const saveButton = element(
+            "button",
+            "Save Permissions",
+            "network-primary"
+        );
 
+        saveButton.type = "submit";
+
+        buttons.appendChild(saveButton);
         form.appendChild(buttons);
 
+        /* Saves the selected permissions */
         form.onsubmit = async event => {
             event.preventDefault();
 
@@ -460,7 +776,9 @@ async function managePermissions(orgId, artistEmail, artistName) {
                 );
 
                 overlay.remove();
+
                 status("Sharing permissions updated.");
+
             } catch (error) {
                 alert(error.message);
             }
@@ -468,12 +786,16 @@ async function managePermissions(orgId, artistEmail, artistName) {
 
         modal.appendChild(form);
         overlay.appendChild(modal);
+
         document.body.appendChild(overlay);
 
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Assigns administrators to artists */
 async function manageAssignments(org, artistEmail) {
     try {
         const assignments = await api.get(
@@ -484,29 +806,41 @@ async function manageAssignments(org, artistEmail) {
         const modal = element("div", undefined, "network-modal");
 
         modal.appendChild(element("h2", "Assign Administrators"));
-        modal.appendChild(element("p",
+
+        modal.appendChild(element(
+            "p",
             org.memberNames?.[artistEmail] || artistEmail
         ));
 
         if (!org.admins.length) {
-            modal.appendChild(element("p", "No administrators have joined."));
+            modal.appendChild(element(
+                "p",
+                "No administrators have joined."
+            ));
         }
 
+        /* Displays each administrator and their assignment status */
         org.admins.forEach(adminEmail => {
-            const row = element("div", undefined, "network-org-member-row");
+            const row = element(
+                "div",
+                undefined,
+                "network-org-member-row"
+            );
 
             const assigned = assignments.some(a =>
                 a.adminEmail === adminEmail &&
                 a.artistEmail === artistEmail
             );
 
-            row.appendChild(element("span",
+            row.appendChild(element(
+                "span",
                 org.memberNames?.[adminEmail] || adminEmail
             ));
 
             action(row, assigned ? "Unassign" : "Assign", async () => {
                 try {
-                    const path = "/organizations/" + org.id + "/assignments";
+                    const path =
+                        "/organizations/" + org.id + "/assignments";
 
                     if (assigned) {
                         await api.del(
@@ -514,6 +848,7 @@ async function manageAssignments(org, artistEmail) {
                             "?adminEmail=" + encodeURIComponent(adminEmail) +
                             "&artistEmail=" + encodeURIComponent(artistEmail)
                         );
+
                     } else {
                         await api.post(path, {
                             adminEmail,
@@ -522,6 +857,7 @@ async function manageAssignments(org, artistEmail) {
                     }
 
                     overlay.remove();
+
                     await loadOrganizations();
                     await manageAssignments(org, artistEmail);
 
@@ -536,12 +872,385 @@ async function manageAssignments(org, artistEmail) {
         action(modal, "Close", () => overlay.remove());
 
         overlay.appendChild(modal);
+
         document.body.appendChild(overlay);
 
     } catch (error) {
         status(error.message);
     }
 }
+
+
+/* Reusable form for editing artist records */
+function editArtistRecord(
+    orgId,
+    artistEmail,
+    category,
+    record,
+    onSaved
+) {
+
+    /* Defines the editable fields for each CRM category */
+    const configurations = {
+        contacts: {
+            label: "Contact",
+
+            fields: [
+                ["name", "Name", "text", "name"],
+                ["stageName", "Stage Name", "text", "stage_name"],
+                ["role", "Role", "text", "role"],
+                ["company", "Company", "text", "company"],
+                ["genres", "Genres", "text", "genres"],
+                ["email", "Email", "email", "email"],
+                ["phone", "Phone", "tel", "phone"],
+                ["socials", "Social Media", "text", "socials"],
+                ["location", "Location", "text", "location"],
+
+                [
+                    "relationshipStatus",
+                    "Relationship Status",
+                    "select",
+                    "relationship_status",
+                    [
+                        "New Contact",
+                        "Warm Lead",
+                        "Active Partner",
+                        "Frequent Collaborator"
+                    ]
+                ],
+
+                ["notes", "Notes", "textarea", "notes"]
+            ]
+        },
+
+        projects: {
+            label: "Project",
+
+            fields: [
+                ["title", "Title", "text", "title"],
+                ["type", "Project Type", "text", "type"],
+
+                [
+                    "status",
+                    "Status",
+                    "select",
+                    "status",
+                    [
+                        "Not Started",
+                        "In Progress",
+                        "On Hold",
+                        "Completed"
+                    ]
+                ],
+
+                ["deadline", "Deadline", "date", "deadline"],
+                ["fee", "Project Fee", "number", "fee"],
+                ["paymentStatus", "Payment Status", "text", "payment_status"],
+                ["notes", "Notes", "textarea", "notes"]
+            ]
+        },
+
+        bookings: {
+            label: "Booking",
+
+            fields: [
+                ["title", "Title", "text", "title"],
+                ["venueName", "Venue", "text", "venue_name"],
+                ["venueCity", "City", "text", "venue_city"],
+                ["startsAt", "Date and Time", "datetime-local", "starts_at"],
+
+                [
+                    "status",
+                    "Status",
+                    "select",
+                    "status",
+                    [
+                        "Inquiry",
+                        "Pending",
+                        "Confirmed",
+                        "Completed",
+                        "Cancelled"
+                    ]
+                ],
+
+                ["fee", "Fee", "number", "fee"],
+                ["category", "Category", "text", "category"],
+                ["notes", "Notes", "textarea", "notes"]
+            ]
+        },
+
+        opportunities: {
+            label: "Opportunity",
+
+            fields: [
+                ["title", "Title", "text", "title"],
+                ["type", "Type", "text", "type"],
+                ["source", "Source", "text", "source"],
+
+                [
+                    "stage",
+                    "Stage",
+                    "select",
+                    "stage",
+                    [
+                        "Just Found",
+                        "Applied",
+                        "Under Review",
+                        "Accepted",
+                        "Booked",
+                        "Rejected"
+                    ]
+                ],
+
+                ["deadline", "Deadline", "date", "deadline"],
+                ["estimatedValue", "Estimated Value", "number", "estimated_value"],
+                ["organization", "Organization", "text", "organization"],
+                ["opportunityLink", "Opportunity Link", "text", "opportunity_link"],
+                ["notes", "Notes", "textarea", "notes"]
+            ]
+        },
+
+        revenue: {
+            label: "Transaction",
+
+            fields: [
+                ["description", "Description", "text", "description"],
+
+                [
+                    "kind",
+                    "Transaction Type",
+                    "select",
+                    "kind",
+                    ["income", "expense"]
+                ],
+
+                ["amount", "Amount", "number", "amount"],
+                ["category", "Category", "text", "category"],
+                ["date", "Transaction Date", "date", "transaction_date"],
+                ["dueDate", "Due Date", "date", "due_date"],
+                ["method", "Payment Method", "text", "payment_method"],
+
+                [
+                    "status",
+                    "Payment Status",
+                    "select",
+                    "payment_status",
+                    [
+                        "Paid",
+                        "Pending",
+                        "Overdue",
+                        "Cancelled"
+                    ]
+                ],
+
+                ["notes", "Notes", "textarea", "notes"]
+            ]
+        }
+    };
+
+    const config = configurations[category];
+
+    if (!config) return;
+
+
+    /* Creates the editing window */
+    const overlay = element("div", undefined, "network-modal-overlay");
+    const modal = element("div", undefined, "network-modal");
+
+    overlay.style.zIndex = "9999";
+
+    modal.style.maxHeight = "85vh";
+    modal.style.overflowY = "auto";
+
+    modal.appendChild(element("h2", "Edit " + config.label));
+
+    const form = element("form");
+
+    const inputs = {};
+    const originalValues = {};
+
+
+    /* Generates the correct input for each field */
+    config.fields.forEach(([key, label, type, column, options]) => {
+        const value = record[column];
+
+        form.appendChild(element("label", label));
+
+        let input;
+
+        if (type === "select") {
+            input = element("select");
+
+            const placeholder = element(
+                "option",
+                "Select " + label
+            );
+
+            placeholder.value = "";
+
+            input.appendChild(placeholder);
+
+            options.forEach(item => {
+                const option = element("option", item);
+
+                option.value = item;
+
+                input.appendChild(option);
+            });
+
+            if (value && !options.includes(value)) {
+                const option = element("option", value);
+
+                option.value = value;
+
+                input.appendChild(option);
+            }
+
+        } else if (type === "textarea") {
+            input = element("textarea");
+
+        } else {
+            input = element("input");
+            input.type = type;
+        }
+
+
+        /* Formats existing dates for the input fields */
+        if (type === "date") {
+            input.value = value
+                ? String(value).slice(0, 10)
+                : "";
+
+        } else if (type === "datetime-local") {
+            if (value) {
+                const date = new Date(value);
+
+                if (!Number.isNaN(date.getTime())) {
+                    const local = new Date(
+                        date.getTime() -
+                        date.getTimezoneOffset() * 60000
+                    );
+
+                    input.value = local.toISOString().slice(0, 16);
+                }
+            }
+
+        } else {
+            input.value = value ?? "";
+        }
+
+
+        /* Validates required fields and monetary values */
+        if (
+            ["title", "name", "description", "amount", "kind"]
+                .includes(key)
+        ) {
+            input.required = true;
+        }
+
+        if (type === "number") {
+            input.min = "0";
+            input.step = "0.01";
+        }
+
+        inputs[key] = input;
+        originalValues[key] = input.value;
+
+        form.appendChild(input);
+    });
+
+
+    /* Editing window buttons */
+    const message = element("p");
+
+    message.setAttribute("role", "status");
+
+    form.appendChild(message);
+
+    const buttons = element(
+        "div",
+        undefined,
+        "network-modal-actions"
+    );
+
+    const cancelButton = action(
+        buttons,
+        "Cancel",
+        () => overlay.remove()
+    );
+
+    const saveButton = element(
+        "button",
+        "Save Changes",
+        "network-primary"
+    );
+
+    saveButton.type = "submit";
+
+    buttons.appendChild(saveButton);
+    form.appendChild(buttons);
+
+
+    /* Sends only the fields that were changed */
+    form.onsubmit = async event => {
+        event.preventDefault();
+
+        const updates = {};
+
+        Object.entries(inputs).forEach(([key, input]) => {
+            if (input.value === originalValues[key]) return;
+
+            if (input.type === "datetime-local" && input.value) {
+                updates[key] = new Date(input.value).toISOString();
+
+            } else {
+                updates[key] = input.value.trim();
+            }
+        });
+
+        if (!Object.keys(updates).length) {
+            message.textContent = "No changes made.";
+            return;
+        }
+
+        saveButton.disabled = true;
+        cancelButton.disabled = true;
+
+        message.textContent = "Saving changes...";
+
+        try {
+            await api.put(
+                "/organizations/" + orgId +
+                "/artist/" + category +
+                "/" + record.id,
+                {
+                    email: artistEmail,
+                    updates
+                }
+            );
+
+            overlay.remove();
+
+            status(config.label + " updated successfully.");
+
+            await onSaved();
+
+        } catch (error) {
+            message.textContent = error.message;
+
+            saveButton.disabled = false;
+            cancelButton.disabled = false;
+        }
+    };
+
+    modal.appendChild(form);
+    overlay.appendChild(modal);
+
+    document.body.appendChild(overlay);
+}
+
+
+/* Displays an artist's CRM information */
 async function viewArtist(orgId, artistEmail, artistName, isOwner) {
     const overlay = element("div", undefined, "network-modal-overlay");
     const modal = element("div", undefined, "network-modal");
@@ -554,10 +1263,16 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
     modal.appendChild(element("h2", artistName));
     modal.appendChild(element("p", "Artist Management"));
 
-    const tabs = element("div", undefined, "network-modal-actions");
+    const tabs = element(
+        "div",
+        undefined,
+        "network-modal-actions"
+    );
+
     tabs.style.flexWrap = "wrap";
 
     const content = element("div");
+
     content.style.marginTop = "20px";
 
     const categories = {
@@ -569,8 +1284,11 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
         revenue: "Revenue"
     };
 
+
+    /* Loads records for the selected category */
     async function loadCategory(category) {
         content.replaceChildren();
+
         content.appendChild(element("p", "Loading..."));
 
         try {
@@ -582,6 +1300,8 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
 
             content.replaceChildren();
 
+
+            /* Displays the artist's profile information */
             if (category === "profile") {
                 const fields = {
                     stage_name: "Stage Name",
@@ -595,7 +1315,8 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
                 };
 
                 Object.entries(fields).forEach(([key, label]) => {
-                    content.appendChild(element("p",
+                    content.appendChild(element(
+                        "p",
                         label + ": " + (result[key] || "Not provided")
                     ));
                 });
@@ -603,28 +1324,45 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
                 return;
             }
 
-            content.appendChild(element("h3", categories[category]));
+            content.appendChild(element(
+                "h3",
+                categories[category]
+            ));
 
             if (!result.records.length) {
-                content.appendChild(element("p", "No records found."));
+                content.appendChild(element(
+                    "p",
+                    "No records found."
+                ));
+
                 return;
             }
 
-            result.records.forEach(record => {
-                const card = element("div", undefined, "network-org-item");
 
-                card.appendChild(element("h4",
+            /* Creates a card for each CRM record */
+            result.records.forEach(record => {
+                const card = element(
+                    "div",
+                    undefined,
+                    "network-org-item"
+                );
+
+                card.appendChild(element(
+                    "h4",
                     record.title ||
                     record.name ||
                     record.description ||
                     "Record"
                 ));
 
+
+                /* Hides internal database fields */
                 Object.entries(record).forEach(([key, value]) => {
                     if (
                         key === "id" ||
                         key.endsWith("_id") ||
                         key === "created_at" ||
+                        key === "paid" ||
                         value === null ||
                         value === ""
                     ) return;
@@ -638,22 +1376,52 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
                             ? JSON.stringify(value)
                             : String(value);
 
-                    card.appendChild(element("p",
+                    card.appendChild(element(
+                        "p",
                         label + ": " + displayValue
                     ));
                 });
+
+
+                /* Shows editing buttons only when access is allowed */
+                if (result.permission === "edit") {
+                    const editLabels = {
+                        contacts: "Edit Contact",
+                        projects: "Edit Project",
+                        bookings: "Edit Booking",
+                        opportunities: "Edit Opportunity",
+                        revenue: "Edit Transaction"
+                    };
+
+                    action(
+                        card,
+                        editLabels[category] || "Edit Record",
+                        () => editArtistRecord(
+                            orgId,
+                            artistEmail,
+                            category,
+                            record,
+                            () => loadCategory(category)
+                        ),
+                        "network-primary"
+                    );
+                }
 
                 content.appendChild(card);
             });
 
         } catch (error) {
             content.replaceChildren();
-            content.appendChild(element("p",
+
+            content.appendChild(element(
+                "p",
                 error.message || "Access denied."
             ));
         }
     }
 
+
+    /* Organization owners cannot access artist contacts */
     Object.entries(categories).forEach(([key, label]) => {
         if (isOwner && key === "contacts") return;
 
@@ -666,98 +1434,302 @@ async function viewArtist(orgId, artistEmail, artistName, isOwner) {
     action(modal, "Close", () => overlay.remove());
 
     overlay.appendChild(modal);
+
     document.body.appendChild(overlay);
 
     await loadCategory("profile");
 }
+
+
+/* Copies an invitation code to the clipboard */
 function copyCode(value) {
     navigator.clipboard.writeText(value).then(
         () => status("Invitation code copied."),
         () => status("Copy failed. Select the code manually.")
     );
 }
+
+
+/* Makes organization cards collapsible */
+function setupOrganizationCards() {
+    document.querySelectorAll(".network-org-card").forEach(card => {
+        const heading = card.querySelector(":scope > h3");
+
+        if (!heading) return;
+
+        const content = element(
+            "div",
+            undefined,
+            "network-org-collapse-content"
+        );
+
+        Array.from(card.children).forEach(child => {
+            if (child !== heading) {
+                content.appendChild(child);
+            }
+        });
+
+        const button = element(
+            "button",
+            undefined,
+            "network-org-collapse-toggle"
+        );
+
+        button.type = "button";
+        button.setAttribute("aria-expanded", "false");
+
+        const title = element("span", heading.textContent);
+
+        const arrow = element(
+            "span",
+            "▼",
+            "network-org-collapse-arrow"
+        );
+
+        button.append(title, arrow);
+
+        heading.replaceChildren(button);
+        card.appendChild(content);
+
+        content.hidden = true;
+
+        button.addEventListener("click", () => {
+            content.hidden = !content.hidden;
+
+            button.setAttribute(
+                "aria-expanded",
+                String(!content.hidden)
+            );
+
+            arrow.textContent = content.hidden ? "▼" : "▲";
+        });
+    });
+}
+
+
+/* Displays organizations based on the account role */
 function renderOrganizations() {
     const role = accountRole();
     const current = accountId();
-    const all = organizations();
-    const isAdmin = all.some(org => org.admins.includes(current));
+    const all = organizationData;
+
+    const isAdmin = all.some(org =>
+        org.admins.includes(current)
+    );
 
     $("artistPanel").hidden = role !== "artist";
     $("managerPanel").hidden = false;
     $("createOrgCard").hidden = role !== "manager";
 
     $("accountRoleBadge").textContent =
-        role === "manager" ? "Manager Mode" :
-        isAdmin ? "Artist · Administrator" : "Artist Mode";
+        role === "manager"
+            ? "Manager Mode"
+            : isAdmin
+                ? "Artist · Administrator"
+                : "Artist Mode";
 
-    $("roleDescription").textContent = role === "manager"
-        ? "Create teams and collectives, manage artists, and invite administrators."
-        : "Join teams and collectives as an artist or administrator.";
+    $("roleDescription").textContent =
+        role === "manager"
+            ? "Create teams and collectives, manage artists, and invite administrators."
+            : "Join teams and collectives as an artist or administrator.";
 
-    if(role === "artist") {
+
+    /* Displays organizations joined as an artist */
+    if (role === "artist") {
         const list = $("artistMemberships");
+
         list.replaceChildren();
-        const joined = all.filter(org => org.members.includes(current));
-        if(!joined.length) list.appendChild(element("p","You haven't joined any organizations."));
+
+        const joined = all.filter(org =>
+            org.members.includes(current)
+        );
+
+        if (!joined.length) {
+            list.appendChild(element(
+                "p",
+                "You haven't joined any organizations."
+            ));
+        }
+
         joined.forEach(org => {
-            const card = element("div",undefined,"network-org-item");
-            card.appendChild(element("h4",org.name));
-            card.appendChild(element("p",org.type === "team" ? "Management Team" : "Artist Collective"));
-            card.appendChild(element("p","Owner: " + org.ownerName));
-            action(card,"Leave Organization",() => {
-                if(confirm("Leave " + org.name + "?")) leaveOrganization(org.id);
+            const card = element(
+                "div",
+                undefined,
+                "network-org-item"
+            );
+
+            card.appendChild(element("h4", org.name));
+
+            card.appendChild(element(
+                "p",
+                org.type === "team"
+                    ? "Management Team"
+                    : "Artist Collective"
+            ));
+
+            card.appendChild(element(
+                "p",
+                "Owner: " + org.ownerName
+            ));
+
+            action(card, "Leave Organization", () => {
+                if (confirm("Leave " + org.name + "?")) {
+                    leaveOrganization(org.id);
+                }
             });
+
             list.appendChild(card);
         });
     }
 
+
+    /* Displays organizations managed by the current account */
     const list = $("managerOrganizations");
+
     list.replaceChildren();
-    const managed = all.filter(org => org.ownerId === current || org.admins.includes(current));
-    if(!managed.length) list.appendChild(element("p","No organizations yet."));
+
+    const managed = all.filter(org =>
+        org.ownerId === current ||
+        org.admins.includes(current)
+    );
+
+    if (!managed.length) {
+        list.appendChild(element(
+            "p",
+            "No organizations yet."
+        ));
+    }
+
     managed.forEach(org => {
         const owner = org.ownerId === current;
-        const card = element("div",undefined,"network-org-item");
-        card.appendChild(element("h4",org.name));
-        card.appendChild(element("p",(org.type === "team" ? "Management Team" : "Artist Collective") + " · " + (owner ? "Owner" : "Administrator")));
-        card.appendChild(element("p",org.members.length + " artists · " + org.admins.length + " administrators"));
 
-        if(owner) {
-            const codes = element("div",undefined,"network-org-codes");
-            const artistRow = element("div",undefined,"network-org-code-row");
-            artistRow.appendChild(element("span","Artist Code: " + org.artistCode));
-            action(artistRow,"Copy",() => copyCode(org.artistCode));
+        const card = element(
+            "div",
+            undefined,
+            "network-org-item"
+        );
+
+        card.appendChild(element("h4", org.name));
+
+        const organizationType =
+            org.type === "team"
+                ? "Management Team"
+                : "Artist Collective";
+
+        const membershipRole =
+            owner ? "Owner" : "Administrator";
+
+        card.appendChild(element(
+            "p",
+            organizationType + " · " + membershipRole
+        ));
+
+        card.appendChild(element(
+            "p",
+            org.members.length + " artists · " +
+            org.admins.length + " administrators"
+        ));
+
+
+        /* Invitation codes are available to organization owners */
+        if (owner) {
+            const codes = element(
+                "div",
+                undefined,
+                "network-org-codes"
+            );
+
+            const artistRow = element(
+                "div",
+                undefined,
+                "network-org-code-row"
+            );
+
+            artistRow.appendChild(element(
+                "span",
+                "Artist Code: " + org.artistCode
+            ));
+
+            action(
+                artistRow,
+                "Copy",
+                () => copyCode(org.artistCode)
+            );
+
             codes.appendChild(artistRow);
-            if(org.type === "collective") {
-                const adminRow = element("div",undefined,"network-org-code-row");
-                adminRow.appendChild(element("span","Admin Code: " + org.adminCode));
-                action(adminRow,"Copy",() => copyCode(org.adminCode));
+
+            if (org.type === "collective") {
+                const adminRow = element(
+                    "div",
+                    undefined,
+                    "network-org-code-row"
+                );
+
+                adminRow.appendChild(element(
+                    "span",
+                    "Admin Code: " + org.adminCode
+                ));
+
+                action(
+                    adminRow,
+                    "Copy",
+                    () => copyCode(org.adminCode)
+                );
+
                 codes.appendChild(adminRow);
             }
+
             card.appendChild(codes);
         }
 
-        const roster = element("div",undefined,"network-org-roster");
-        roster.appendChild(element("h4","Artist Roster"));
-        if(!org.members.length) roster.appendChild(element("p","No artists have joined."));
+
+        /* Creates the artist roster */
+        const roster = element(
+            "div",
+            undefined,
+            "network-org-roster"
+        );
+
+        roster.appendChild(element("h4", "Artist Roster"));
+
+        if (!org.members.length) {
+            roster.appendChild(element(
+                "p",
+                "No artists have joined."
+            ));
+        }
+
         org.members.forEach(member => {
-            const row = element("div",undefined,"network-org-member-row");
-            row.appendChild(element("span", org.memberNames?.[member] || member));
+            const row = element(
+                "div",
+                undefined,
+                "network-org-member-row"
+            );
+
+            const memberName =
+                org.memberNames?.[member] || member;
+
+            row.appendChild(element("span", memberName));
+
             action(row, "View Artist", () =>
                 viewArtist(
                     org.id,
                     member,
-                    org.memberNames?.[member] || member,
+                    memberName,
                     owner
                 )
             );
+
             action(row, "Manage Permissions", () =>
                 managePermissions(
                     org.id,
                     member,
-                    org.memberNames?.[member] || member
+                    memberName
                 )
             );
+
+
+            /* Additional controls available only to owners */
             if (owner) {
                 if (org.type === "collective") {
                     action(row, "Assign Administrator", () =>
@@ -769,319 +1741,883 @@ function renderOrganizations() {
                     removeMember(org.id, member, "artist")
                 );
             }
+
             roster.appendChild(row);
         });
-        if(owner && org.type === "collective") {
-            roster.appendChild(element("h4","Administrators"));
-            if(!org.admins.length) roster.appendChild(element("p","No additional administrators."));
+
+
+        /* Displays the administrator roster for collective owners */
+        if (owner && org.type === "collective") {
+            roster.appendChild(element(
+                "h4",
+                "Administrators"
+            ));
+
+            if (!org.admins.length) {
+                roster.appendChild(element(
+                    "p",
+                    "No additional administrators."
+                ));
+            }
+
             org.admins.forEach(admin => {
-                const row = element("div",undefined,"network-org-member-row");
-                row.appendChild(element("span", org.memberNames?.[admin] || admin));
-                if(owner) action(row,"Remove",() => removeMember(org.id,admin,"admin"));
+                const row = element(
+                    "div",
+                    undefined,
+                    "network-org-member-row"
+                );
+
+                row.appendChild(element(
+                    "span",
+                    org.memberNames?.[admin] || admin
+                ));
+
+                action(row, "Remove", () =>
+                    removeMember(org.id, admin, "admin")
+                );
+
                 roster.appendChild(row);
             });
         }
+
         card.appendChild(roster);
+
+
+        /* Organization management buttons */
         if (owner) {
             action(card, "Rename Organization", () =>
                 renameOrganization(org.id, org.name)
             );
 
-            action(card, "Delete Organization", () =>
-                deleteOrganization(org.id, org.name),
+            action(
+                card,
+                "Delete Organization",
+                () => deleteOrganization(org.id, org.name),
                 "network-danger"
             );
+
+        } else {
+            action(card, "Leave Collective", () => {
+                if (confirm("Leave " + org.name + "?")) {
+                    leaveOrganization(org.id);
+                }
+            });
         }
-        if(!owner) action(card,"Leave Collective",() => {
-            if(confirm("Leave " + org.name + "?")) leaveOrganization(org.id);
-        });
+
         list.appendChild(card);
     });
 }
 
+
+/* Finds a person using their ID */
 function person(idValue) {
-    return people.find(item => item.id === String(idValue));
+    return people.find(item =>
+        item.id === String(idValue)
+    );
 }
+
 function personName(idValue) {
     return person(idValue)?.name || "Unknown";
 }
+
+
+/* Returns valid connections between people */
 function edges() {
-    return connections.filter(edge => edge.from !== edge.to && person(edge.from) && person(edge.to));
+    return connections.filter(edge =>
+        edge.from !== edge.to &&
+        person(edge.from) &&
+        person(edge.to)
+    );
 }
+
+
+/* Returns recorded introductions and direct meetings */
 function historicalEdges() {
-    return edges().filter(edge => ["Introduced","Met Directly"].includes(edge.type));
+    return edges().filter(edge =>
+        ["Introduced", "Met Directly"].includes(edge.type)
+    );
 }
+
+
+/* Loads contacts and connections from the backend */
 async function loadNetwork() {
-    const profile = read("conchordiaArtistProfile",{});
+    const profile = read("conchordiaArtistProfile", {});
     const user = account();
-    const selfName = profile.stageName || profile.name ||
-        [user.firstName,user.lastName].filter(Boolean).join(" ") || "You";
-    people = [{id:"self",name:selfName,role:"Your Profile",isSelf:true}];
+
+    const selfName =
+        profile.stageName ||
+        profile.name ||
+        [user.firstName, user.lastName]
+            .filter(Boolean)
+            .join(" ") ||
+        "You";
+
+    people = [
+        {
+            id: "self",
+            name: selfName,
+            role: "Your Profile",
+            isSelf: true
+        }
+    ];
+
     const seen = new Set(["self"]);
+
     const contacts = await api.get("/contacts");
-    contacts.forEach((contact,index) => {
-        const contactId = String(contact.id ?? `contact-${index}`);
-        if(seen.has(contactId)) return;
+
+
+    /* Converts contacts into graph nodes */
+    contacts.forEach((contact, index) => {
+        const contactId = String(
+            contact.id ?? `contact-${index}`
+        );
+
+        if (seen.has(contactId)) return;
+
         seen.add(contactId);
+
         people.push({
-            id:contactId,
-            name:String(contact.name || contact.fullName || contact.contactName || contact.stageName || contact.company || "Unnamed Contact"),
-            role:String(contact.role || contact.category || contact.type || contact.profession || "Industry Contact"),
-            email:contact.email || "",
-            phone:contact.phone || "",
-            isSelf:false
+            id: contactId,
+
+            name: String(
+                contact.name ||
+                contact.fullName ||
+                contact.contactName ||
+                contact.stageName ||
+                contact.company ||
+                "Unnamed Contact"
+            ),
+
+            role: String(
+                contact.role ||
+                contact.category ||
+                contact.type ||
+                contact.profession ||
+                "Industry Contact"
+            ),
+
+            email: contact.email || "",
+            phone: contact.phone || "",
+            isSelf: false
         });
     });
+
+
+    /* Combines recorded and automatic connections */
     const networkData = await api.get("/network");
+
     connections = [
         ...(networkData.connections || []),
         ...(networkData.automaticEdges || [])
     ].map(edge => ({
         ...edge,
+
         id: String(edge.id),
         from: String(edge.from),
         to: String(edge.to),
+
         type: edge.type || "Introduced",
         strength: edge.strength || "New",
         date: edge.date || "",
         notes: edge.notes || ""
     }));
-    positions = read(POSITIONS_KEY,{});
-    if(!positions || typeof positions !== "object" || Array.isArray(positions)) positions = {};
-    if(!positions.self) positions.self = {x:500,y:325};
-    people.filter(item => !item.isSelf).forEach((item,index) => {
-        if(positions[item.id] && Number.isFinite(positions[item.id].x) && Number.isFinite(positions[item.id].y)) return;
-        const angle = index * 2.399963229728653;
-        const radius = 125 + 42 * Math.sqrt(index);
-        positions[item.id] = {x:500 + Math.cos(angle)*radius,y:325 + Math.sin(angle)*radius};
-    });
+
+
+    /* Restores saved graph positions */
+    positions = read(POSITIONS_KEY, {});
+
+    if (
+        !positions ||
+        typeof positions !== "object" ||
+        Array.isArray(positions)
+    ) {
+        positions = {};
+    }
+
+    if (!positions.self) {
+        positions.self = {
+            x: 500,
+            y: 325
+        };
+    }
+
+
+    /* Places new contacts around the center of the graph */
+    people.filter(item => !item.isSelf)
+        .forEach((item, index) => {
+            const position = positions[item.id];
+
+            if (
+                position &&
+                Number.isFinite(position.x) &&
+                Number.isFinite(position.y)
+            ) {
+                return;
+            }
+
+            const angle = index * 2.399963229728653;
+            const radius = 125 + 42 * Math.sqrt(index);
+
+            positions[item.id] = {
+                x: 500 + Math.cos(angle) * radius,
+                y: 325 + Math.sin(angle) * radius
+            };
+        });
 }
-function svgNode(tag,attributes={}) {
-    const node = document.createElementNS(NS,tag);
-    Object.entries(attributes).forEach(([key,value]) => node.setAttribute(key,String(value)));
+
+
+/* Creates SVG elements for the network graph */
+function svgNode(tag, attributes = {}) {
+    const node = document.createElementNS(NS, tag);
+
+    Object.entries(attributes).forEach(([key, value]) => {
+        node.setAttribute(key, String(value));
+    });
+
     return node;
 }
+
+
+/* Converts mouse coordinates into SVG coordinates */
 function svgPoint(event) {
     const svg = $("networkSVG");
     const point = svg.createSVGPoint();
+
     point.x = event.clientX;
     point.y = event.clientY;
+
     const matrix = svg.getScreenCTM();
-    if(!matrix) return {x:0,y:0};
-    const result = point.matrixTransform(matrix.inverse());
-    return {x:result.x,y:result.y};
+
+    if (!matrix) {
+        return {
+            x: 0,
+            y: 0
+        };
+    }
+
+    const result = point.matrixTransform(
+        matrix.inverse()
+    );
+
+    return {
+        x: result.x,
+        y: result.y
+    };
 }
+
+
+/* Adjusts coordinates for the current zoom level */
 function graphPoint(event) {
     const p = svgPoint(event);
-    return {x:(p.x-view.x)/view.scale,y:(p.y-view.y)/view.scale};
+
+    return {
+        x: (p.x - view.x) / view.scale,
+        y: (p.y - view.y) / view.scale
+    };
 }
+
+
+/* Updates the graph position and zoom */
 function updateView() {
-    $("networkViewport").setAttribute("transform",`translate(${view.x} ${view.y}) scale(${view.scale})`);
+    $("networkViewport").setAttribute(
+        "transform",
+        `translate(${view.x} ${view.y}) scale(${view.scale})`
+    );
 }
+
+
+/* Draws the professional connection graph */
 function renderGraph() {
-    const edgeLayer = $("networkEdges"), nodeLayer = $("networkNodes");
+    const edgeLayer = $("networkEdges");
+    const nodeLayer = $("networkNodes");
+
     edgeLayer.replaceChildren();
     nodeLayer.replaceChildren();
-    const query = $("networkSearch").value.trim().toLowerCase();
+
+    const query = $("networkSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
     const filter = $("networkFilter").value;
-    const matched = new Set(people.filter(p => !query || p.name.toLowerCase().includes(query) || p.role.toLowerCase().includes(query)).map(p => p.id));
+
+
+    /* Finds people matching the search */
+    const matched = new Set(
+        people.filter(p =>
+            !query ||
+            p.name.toLowerCase().includes(query) ||
+            p.role.toLowerCase().includes(query)
+        ).map(p => p.id)
+    );
+
     const visible = new Set(matched);
-    if(query) {
+
+    if (query) {
         edges().forEach(edge => {
-            if(matched.has(edge.from)) visible.add(edge.to);
-            if(matched.has(edge.to)) visible.add(edge.from);
+            if (matched.has(edge.from)) {
+                visible.add(edge.to);
+            }
+
+            if (matched.has(edge.to)) {
+                visible.add(edge.from);
+            }
         });
     }
+
     visible.add("self");
+
+
+    /* Identifies connections in the highlighted path */
     const pathLinks = new Set();
-    for(let i=0;i<highlightedPath.length-1;i++) pathLinks.add(highlightedPath[i]+"|"+highlightedPath[i+1]);
+
+    for (let i = 0; i < highlightedPath.length - 1; i++) {
+        pathLinks.add(
+            highlightedPath[i] + "|" + highlightedPath[i + 1]
+        );
+    }
+
+
+    /* Draws lines between connected people */
     edges().forEach(edge => {
-        if(!visible.has(edge.from) || !visible.has(edge.to) || (filter && edge.strength !== filter)) return;
-        const a = positions[edge.from], b = positions[edge.to];
-        if(!a || !b) return;
-        const active = pathLinks.has(edge.from+"|"+edge.to);
-        const line = svgNode("line",{
-            x1:a.x,y1:a.y,x2:b.x,y2:b.y,
-            stroke:active ? "#f8d96a" : (COLORS[edge.strength] || "#a47fbc"),
-            "stroke-width":active ? 7 : 3,
-            "stroke-opacity":highlightedPath.length && !active ? .2 : .9,
-            "stroke-linecap":"round"
+        if (
+            !visible.has(edge.from) ||
+            !visible.has(edge.to) ||
+            (filter && edge.strength !== filter)
+        ) {
+            return;
+        }
+
+        const a = positions[edge.from];
+        const b = positions[edge.to];
+
+        if (!a || !b) return;
+
+        const active = pathLinks.has(
+            edge.from + "|" + edge.to
+        );
+
+        const line = svgNode("line", {
+            x1: a.x,
+            y1: a.y,
+            x2: b.x,
+            y2: b.y,
+
+            stroke: active
+                ? "#f8d96a"
+                : (COLORS[edge.strength] || "#a47fbc"),
+
+            "stroke-width": active ? 7 : 3,
+
+            "stroke-opacity":
+                highlightedPath.length && !active
+                    ? 0.2
+                    : 0.9,
+
+            "stroke-linecap": "round"
         });
-        if(!["Introduced","Met Directly"].includes(edge.type)) line.setAttribute("stroke-dasharray","6 5");
-        const hit = svgNode("line",{
-            x1:a.x,y1:a.y,x2:b.x,y2:b.y,
-            stroke:"transparent","stroke-width":18
+
+
+        /* Automatic connections use dashed lines */
+        if (
+            !["Introduced", "Met Directly"]
+                .includes(edge.type)
+        ) {
+            line.setAttribute(
+                "stroke-dasharray",
+                "6 5"
+            );
+        }
+
+
+        /* Adds a larger invisible area for clicking connections */
+        const hit = svgNode("line", {
+            x1: a.x,
+            y1: a.y,
+            x2: b.x,
+            y2: b.y,
+            stroke: "transparent",
+            "stroke-width": 18
         });
+
         hit.style.cursor = "pointer";
-        hit.addEventListener("click",event => {
+
+        hit.addEventListener("click", event => {
             event.stopPropagation();
+
             openConnection(edge);
         });
-        edgeLayer.append(line,hit);
+
+        edgeLayer.append(line, hit);
     });
-    people.filter(p => visible.has(p.id)).forEach(p => {
-        const pos = positions[p.id];
-        if(!pos) return;
-        const group = svgNode("g",{transform:`translate(${pos.x} ${pos.y})`,
-            opacity:highlightedPath.length && !highlightedPath.includes(p.id) ? .35 : 1});
-        group.style.cursor = "grab";
-        const halo = svgNode("circle",{r:p.isSelf?38:30,fill:"none",
-            stroke:highlightedPath.includes(p.id)?"#f8d96a":selectedId===p.id?"#fff":"transparent","stroke-width":3});
-        const circle = svgNode("circle",{r:p.isSelf?32:24,
-            fill:p.isSelf?"#9239c2":"#176c8d",
-            stroke:p.isSelf?"#dca4ff":"#9bd5e8","stroke-width":2.5});
-        const initials = svgNode("text",{y:5,"text-anchor":"middle",class:"network-node-initials"});
-        initials.textContent = p.name.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
-        const name = svgNode("text",{y:p.isSelf?51:43,"text-anchor":"middle",class:"network-node-name"});
-        name.textContent = p.name.length>22?p.name.slice(0,20)+"…":p.name;
-        const title = svgNode("title");
-        title.textContent = p.name+" — "+p.role;
-        group.append(halo,circle,initials,name,title);
-        group.addEventListener("pointerdown",event => {
-            if(event.button!==0) return;
-            event.stopPropagation();
-            dragging = {type:"node",id:p.id,pointerId:event.pointerId,
-                start:graphPoint(event),original:{...positions[p.id]},moved:false};
-            $("networkSVG").setPointerCapture(event.pointerId);
+
+
+    /* Draws a node for each visible person */
+    people.filter(p => visible.has(p.id))
+        .forEach(p => {
+            const pos = positions[p.id];
+
+            if (!pos) return;
+
+            const group = svgNode("g", {
+                transform: `translate(${pos.x} ${pos.y})`,
+
+                opacity:
+                    highlightedPath.length &&
+                    !highlightedPath.includes(p.id)
+                        ? 0.35
+                        : 1
+            });
+
+            group.style.cursor = "grab";
+
+
+            /* Highlights selected people and introduction paths */
+            const halo = svgNode("circle", {
+                r: p.isSelf ? 38 : 30,
+                fill: "none",
+
+                stroke: highlightedPath.includes(p.id)
+                    ? "#f8d96a"
+                    : selectedId === p.id
+                        ? "#fff"
+                        : "transparent",
+
+                "stroke-width": 3
+            });
+
+
+            /* Creates the main circle */
+            const circle = svgNode("circle", {
+                r: p.isSelf ? 32 : 24,
+
+                fill: p.isSelf
+                    ? "#9239c2"
+                    : "#176c8d",
+
+                stroke: p.isSelf
+                    ? "#dca4ff"
+                    : "#9bd5e8",
+
+                "stroke-width": 2.5
+            });
+
+
+            /* Displays initials inside the circle */
+            const initials = svgNode("text", {
+                y: 5,
+                "text-anchor": "middle",
+                class: "network-node-initials"
+            });
+
+            initials.textContent = p.name
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(w => w[0] || "")
+                .join("")
+                .toUpperCase();
+
+
+            /* Displays the person's name below the circle */
+            const name = svgNode("text", {
+                y: p.isSelf ? 51 : 43,
+                "text-anchor": "middle",
+                class: "network-node-name"
+            });
+
+            name.textContent =
+                p.name.length > 22
+                    ? p.name.slice(0, 20) + "…"
+                    : p.name;
+
+            const title = svgNode("title");
+
+            title.textContent = p.name + " — " + p.role;
+
+            group.append(
+                halo,
+                circle,
+                initials,
+                name,
+                title
+            );
+
+
+            /* Allows people to be dragged around the graph */
+            group.addEventListener("pointerdown", event => {
+                if (event.button !== 0) return;
+
+                event.stopPropagation();
+
+                dragging = {
+                    type: "node",
+                    id: p.id,
+                    pointerId: event.pointerId,
+                    start: graphPoint(event),
+                    original: { ...positions[p.id] },
+                    moved: false
+                };
+
+                $("networkSVG").setPointerCapture(
+                    event.pointerId
+                );
+            });
+
+            nodeLayer.appendChild(group);
         });
-        nodeLayer.appendChild(group);
-    });
+
     updateView();
 }
+
+
+/* Calculates network statistics */
 function renderStats() {
     const history = historicalEdges();
-    const direct = new Set(history.filter(e=>e.from==="self").map(e=>e.to));
+
+    const direct = new Set(
+        history.filter(e => e.from === "self")
+            .map(e => e.to)
+    );
+
     const reached = new Set(["self"]);
     const queue = ["self"];
-    while(queue.length) {
+
+
+    /* Finds people reachable through recorded introductions */
+    while (queue.length) {
         const current = queue.shift();
-        history.filter(e=>e.from===current).forEach(e => {
-            if(!reached.has(e.to)) {reached.add(e.to);queue.push(e.to);}
-        });
+
+        history.filter(e => e.from === current)
+            .forEach(e => {
+                if (!reached.has(e.to)) {
+                    reached.add(e.to);
+                    queue.push(e.to);
+                }
+            });
     }
-    $("statPeople").textContent = Math.max(0,people.length-1);
-    $("statConnections").textContent = edges().length;
-    $("statDirect").textContent = direct.size;
-    $("statIndirect").textContent = Math.max(0,reached.size-1-direct.size);
+
+    $("statPeople").textContent =
+        Math.max(0, people.length - 1);
+
+    $("statConnections").textContent =
+        edges().length;
+
+    $("statDirect").textContent =
+        direct.size;
+
+    $("statIndirect").textContent =
+        Math.max(0, reached.size - 1 - direct.size);
 }
+
+
+/* Displays recorded connections in the side panel */
 function renderConnections() {
     const list = $("connectionList");
+
     list.replaceChildren();
-    if(!edges().length) list.appendChild(element("p","No connections recorded."));
+
+    if (!edges().length) {
+        list.appendChild(element(
+            "p",
+            "No connections recorded."
+        ));
+    }
+
     edges().forEach(edge => {
-        const button = element("button",undefined,"network-connection-item");
+        const button = element(
+            "button",
+            undefined,
+            "network-connection-item"
+        );
+
         button.type = "button";
-        button.appendChild(element("strong",personName(edge.from)+" → "+personName(edge.to)));
-        button.appendChild(element("span",edge.type+" · "+edge.strength+(edge.date?" · "+edge.date:"")));
+
+        button.appendChild(element(
+            "strong",
+            personName(edge.from) +
+            " → " +
+            personName(edge.to)
+        ));
+
+        button.appendChild(element(
+            "span",
+            edge.type +
+            " · " +
+            edge.strength +
+            (edge.date ? " · " + edge.date : "")
+        ));
+
         button.onclick = () => openConnection(edge);
+
         list.appendChild(button);
     });
 }
+
+
+/* Displays information about the selected person */
 function selectPerson(personId) {
     selectedId = personId;
+
     const p = person(personId);
-    if(!p) return;
+
+    if (!p) return;
+
     const panel = $("personDetails");
+
     panel.replaceChildren();
-    panel.appendChild(element("h3",p.name));
-    panel.appendChild(element("p",p.role));
-    const related = edges().filter(e=>e.from===personId || e.to===personId);
-    panel.appendChild(element("p",related.length+" recorded connections"));
+
+    panel.appendChild(element("h3", p.name));
+    panel.appendChild(element("p", p.role));
+
+    const related = edges().filter(e =>
+        e.from === personId ||
+        e.to === personId
+    );
+
+    panel.appendChild(element(
+        "p",
+        related.length + " recorded connections"
+    ));
+
     related.forEach(edge => {
-        action(panel,personName(edge.from===personId?edge.to:edge.from)+" · "+edge.type,
-            ()=>openConnection(edge),"network-person-link");
+        const otherPerson =
+            edge.from === personId
+                ? edge.to
+                : edge.from;
+
+        action(
+            panel,
+            personName(otherPerson) + " · " + edge.type,
+            () => openConnection(edge),
+            "network-person-link"
+        );
     });
-    if(!p.isSelf) action(panel,"Trace Connection History",()=>{
-        $("pathTarget").value=personId;
-        traceHistory();
-    },"network-primary network-full");
+
+    if (!p.isSelf) {
+        action(
+            panel,
+            "Trace Connection History",
+            () => {
+                $("pathTarget").value = personId;
+                traceHistory();
+            },
+            "network-primary network-full"
+        );
+    }
+
     renderGraph();
 }
-function tracePath(start,target) {
-    const queue = [start], visited = new Set([start]), previous = new Map();
-    while(queue.length) {
+
+
+/* Uses breadth-first search to find an introduction path */
+function tracePath(start, target) {
+    const queue = [start];
+    const visited = new Set([start]);
+    const previous = new Map();
+
+    while (queue.length) {
         const current = queue.shift();
-        for(const edge of historicalEdges().filter(e=>e.from===current)) {
-            if(visited.has(edge.to)) continue;
+
+        for (
+            const edge of historicalEdges()
+                .filter(e => e.from === current)
+        ) {
+            if (visited.has(edge.to)) continue;
+
             visited.add(edge.to);
-            previous.set(edge.to,current);
-            if(edge.to===target) {
+
+            previous.set(edge.to, current);
+
+            if (edge.to === target) {
                 const path = [target];
-                let cursor=target;
-                while(cursor!==start) {cursor=previous.get(cursor);path.unshift(cursor);}
+
+                let cursor = target;
+
+                while (cursor !== start) {
+                    cursor = previous.get(cursor);
+
+                    path.unshift(cursor);
+                }
+
                 return path;
             }
+
             queue.push(edge.to);
         }
     }
+
     return null;
 }
+
+
+/* Displays and highlights the introduction history */
 function traceHistory() {
     const target = $("pathTarget").value;
     const result = $("pathResult");
+
     result.replaceChildren();
+
     highlightedPath = [];
-    if(!target) {result.textContent="Select a person first.";renderGraph();return;}
-    const path = tracePath("self",target);
-    if(!path) {
-        result.textContent="No documented introduction trail to "+personName(target)+".";
+
+    if (!target) {
+        result.textContent = "Select a person first.";
+
         renderGraph();
+
         return;
     }
-    highlightedPath=path;
-    result.appendChild(element("strong","Documented Connection History"));
-    path.forEach((personId,index)=>{
-        const row=element("div",undefined,"network-path-step");
-        row.appendChild(element("span",String(index+1)));
-        const info=element("div");
-        info.appendChild(element("strong",personName(personId)));
-        if(index>0) {
-            const edge=historicalEdges().find(e=>e.from===path[index-1]&&e.to===personId);
-            if(edge) {
-                info.appendChild(element("p",edge.type==="Introduced"?
-                    "Introduced by "+personName(edge.from):
-                    "Met directly through "+personName(edge.from)));
-                if(edge.date) info.appendChild(element("p","Date: "+edge.date));
-                if(edge.notes) info.appendChild(element("p",edge.notes));
+
+    const path = tracePath("self", target);
+
+    if (!path) {
+        result.textContent =
+            "No documented introduction trail to " +
+            personName(target) + ".";
+
+        renderGraph();
+
+        return;
+    }
+
+    highlightedPath = path;
+
+    result.appendChild(element(
+        "strong",
+        "Documented Connection History"
+    ));
+
+
+    /* Displays each step in the introduction path */
+    path.forEach((personId, index) => {
+        const row = element(
+            "div",
+            undefined,
+            "network-path-step"
+        );
+
+        row.appendChild(element(
+            "span",
+            String(index + 1)
+        ));
+
+        const info = element("div");
+
+        info.appendChild(element(
+            "strong",
+            personName(personId)
+        ));
+
+        if (index > 0) {
+            const edge = historicalEdges().find(e =>
+                e.from === path[index - 1] &&
+                e.to === personId
+            );
+
+            if (edge) {
+                info.appendChild(element(
+                    "p",
+                    edge.type === "Introduced"
+                        ? "Introduced by " + personName(edge.from)
+                        : "Met directly through " + personName(edge.from)
+                ));
+
+                if (edge.date) {
+                    info.appendChild(element(
+                        "p",
+                        "Date: " + edge.date
+                    ));
+                }
+
+                if (edge.notes) {
+                    info.appendChild(element(
+                        "p",
+                        edge.notes
+                    ));
+                }
             }
         }
+
         row.appendChild(info);
+
         result.appendChild(row);
     });
+
     renderGraph();
 }
+
+
+/* Fills dropdowns with people from the network */
 function fillPeople(select) {
     select.replaceChildren();
-    people.forEach(p=>{
-        const option=element("option",p.name);
-        option.value=p.id;
+
+    people.forEach(p => {
+        const option = element("option", p.name);
+
+        option.value = p.id;
+
         select.appendChild(option);
     });
 }
-function openConnection(edge=null) {
+
+
+/* Opens the connection form */
+function openConnection(edge = null) {
     if (edge?.automatic) {
         $("networkStatus").textContent = edge.notes;
         return;
     }
-    if(people.length<2) {$("networkStatus").textContent="Add contacts first.";return;}
-    editingId=edge?.id||null;
+
+    if (people.length < 2) {
+        $("networkStatus").textContent = "Add contacts first.";
+        return;
+    }
+
+    editingId = edge?.id || null;
+
     fillPeople($("connectionFrom"));
     fillPeople($("connectionTo"));
+
     $("connectionForm").reset();
-    $("modalTitle").textContent=edge?"Edit Connection History":"Record Connection";
-    $("connectionFrom").value=edge?.from||"self";
-    $("connectionTo").value=edge?.to||people.find(p=>!p.isSelf)?.id;
-    $("connectionType").value=["Introduced","Met Directly"].includes(edge?.type)?edge.type:"Introduced";
-    $("connectionStrength").value=edge?.strength||"New";
-    $("connectionDate").value=edge?.date||"";
-    $("connectionNotes").value=edge?.notes||"";
-    $("deleteConnectionBtn").hidden=!edge;
-    $("connectionModal").hidden=false;
+
+    $("modalTitle").textContent = edge
+        ? "Edit Connection History"
+        : "Record Connection";
+
+    $("connectionFrom").value =
+        edge?.from || "self";
+
+    $("connectionTo").value =
+        edge?.to || people.find(p => !p.isSelf)?.id;
+
+    $("connectionType").value =
+        ["Introduced", "Met Directly"].includes(edge?.type)
+            ? edge.type
+            : "Introduced";
+
+    $("connectionStrength").value =
+        edge?.strength || "New";
+
+    $("connectionDate").value =
+        edge?.date || "";
+
+    $("connectionNotes").value =
+        edge?.notes || "";
+
+    $("deleteConnectionBtn").hidden = !edge;
+
+    $("connectionModal").hidden = false;
 }
+
+
+/* Closes the connection form */
 function closeConnection() {
-    $("connectionModal").hidden=true;
-    editingId=null;
+    $("connectionModal").hidden = true;
+
+    editingId = null;
 }
+
+
+/* Creates or updates a connection */
 async function saveConnection(event) {
     event.preventDefault();
 
@@ -1089,199 +2625,431 @@ async function saveConnection(event) {
     const to = $("connectionTo").value;
     const type = $("connectionType").value;
 
+
+    /* Prevents a person from connecting to themselves */
     if (from === to) {
-        $("networkStatus").textContent = "Choose different people.";
+        $("networkStatus").textContent =
+            "Choose different people.";
+
         return;
     }
 
+
+    /* Direct meetings must start with the current user */
     if (type === "Met Directly" && from !== "self") {
         $("networkStatus").textContent =
             "For a direct meeting, select yourself as Person 1.";
+
         return;
     }
 
-    if (edges().some(edge =>
+
+    /* Prevents duplicate connections */
+    const duplicate = edges().some(edge =>
         !edge.automatic &&
         String(edge.id) !== String(editingId) &&
         edge.from === from &&
         edge.to === to
-    )) {
-        $("networkStatus").textContent = "Connection already recorded.";
+    );
+
+    if (duplicate) {
+        $("networkStatus").textContent =
+            "Connection already recorded.";
+
         return;
     }
 
+
+    /* Collects information from the form */
     const data = {
         from,
         to,
         type,
+
         strength: $("connectionStrength").value,
         date: $("connectionDate").value,
         notes: $("connectionNotes").value.trim()
     };
 
     try {
-        $("networkStatus").textContent = "Saving connection...";
+        $("networkStatus").textContent =
+            "Saving connection...";
 
+
+        /* Updates an existing connection or creates a new one */
         if (editingId) {
-            await api.put("/network/connections/" + editingId, data);
+            await api.put(
+                "/network/connections/" + editingId,
+                data
+            );
+
         } else {
-            await api.post("/network/connections", data);
+            await api.post(
+                "/network/connections",
+                data
+            );
         }
 
         closeConnection();
+
         await loadNetwork();
+
         renderNetwork();
 
-        $("networkStatus").textContent = "Connection saved.";
+        $("networkStatus").textContent =
+            "Connection saved.";
+
     } catch (error) {
         console.error(error);
-        $("networkStatus").textContent = error.message;
+
+        $("networkStatus").textContent =
+            error.message;
     }
 }
+
+
+/* Deletes a recorded connection */
 async function deleteConnection() {
-    if (!editingId || !confirm("Delete this connection?")) return;
+    if (
+        !editingId ||
+        !confirm("Delete this connection?")
+    ) {
+        return;
+    }
 
     try {
-        await api.del("/network/connections/" + editingId);
+        await api.del(
+            "/network/connections/" + editingId
+        );
 
         closeConnection();
+
         highlightedPath = [];
 
         await loadNetwork();
+
         renderNetwork();
 
-        $("networkStatus").textContent = "Connection deleted.";
+        $("networkStatus").textContent =
+            "Connection deleted.";
+
     } catch (error) {
         console.error(error);
-        $("networkStatus").textContent = error.message;
+
+        $("networkStatus").textContent =
+            error.message;
     }
 }
-function zoom(factor,x=500,y=325) {
-    const next=Math.max(.25,Math.min(3,view.scale*factor));
-    const ratio=next/view.scale;
-    view.x=x-(x-view.x)*ratio;
-    view.y=y-(y-view.y)*ratio;
-    view.scale=next;
+
+
+/* Controls the graph zoom level */
+function zoom(factor, x = 500, y = 325) {
+    const next = Math.max(
+        0.25,
+        Math.min(3, view.scale * factor)
+    );
+
+    const ratio = next / view.scale;
+
+    view.x = x - (x - view.x) * ratio;
+    view.y = y - (y - view.y) * ratio;
+
+    view.scale = next;
+
     updateView();
 }
+
+
+/* Sets up graph interactions */
 function setupGraph() {
-    const svg=$("networkSVG");
-    svg.addEventListener("pointerdown",event=>{
-        if(dragging||event.button!==0)return;
-        dragging={type:"pan",pointerId:event.pointerId,
-            start:svgPoint(event),original:{...view}};
+    const svg = $("networkSVG");
+
+
+    /* Starts dragging the graph background */
+    svg.addEventListener("pointerdown", event => {
+        if (dragging || event.button !== 0) return;
+
+        dragging = {
+            type: "pan",
+            pointerId: event.pointerId,
+            start: svgPoint(event),
+            original: { ...view }
+        };
+
         svg.setPointerCapture(event.pointerId);
     });
-    svg.addEventListener("pointermove",event=>{
-        if(!dragging||dragging.pointerId!==event.pointerId)return;
-        if(dragging.type==="node") {
-            const p=graphPoint(event);
-            const dx=p.x-dragging.start.x,dy=p.y-dragging.start.y;
-            if(Math.abs(dx)+Math.abs(dy)>3)dragging.moved=true;
-            positions[dragging.id]={x:dragging.original.x+dx,y:dragging.original.y+dy};
+
+
+    /* Moves a person or the graph background */
+    svg.addEventListener("pointermove", event => {
+        if (
+            !dragging ||
+            dragging.pointerId !== event.pointerId
+        ) {
+            return;
+        }
+
+        if (dragging.type === "node") {
+            const p = graphPoint(event);
+
+            const dx = p.x - dragging.start.x;
+            const dy = p.y - dragging.start.y;
+
+            if (Math.abs(dx) + Math.abs(dy) > 3) {
+                dragging.moved = true;
+            }
+
+            positions[dragging.id] = {
+                x: dragging.original.x + dx,
+                y: dragging.original.y + dy
+            };
+
             renderGraph();
+
         } else {
-            const p=svgPoint(event);
-            view.x=dragging.original.x+p.x-dragging.start.x;
-            view.y=dragging.original.y+p.y-dragging.start.y;
+            const p = svgPoint(event);
+
+            view.x =
+                dragging.original.x +
+                p.x -
+                dragging.start.x;
+
+            view.y =
+                dragging.original.y +
+                p.y -
+                dragging.start.y;
+
             updateView();
         }
     });
-    svg.addEventListener("pointerup",event=>{
-        if(!dragging||dragging.pointerId!==event.pointerId)return;
-        const completed=dragging;
-        dragging=null;
-        if(completed.type==="node") {
-            if(completed.moved) {
-                try {save(POSITIONS_KEY,positions);}
-                catch {$("networkStatus").textContent="Unable to save positions.";}
-            } else selectPerson(completed.id);
+
+
+    /* Saves node positions after dragging */
+    svg.addEventListener("pointerup", event => {
+        if (
+            !dragging ||
+            dragging.pointerId !== event.pointerId
+        ) {
+            return;
         }
-        if(svg.hasPointerCapture(event.pointerId))svg.releasePointerCapture(event.pointerId);
+
+        const completed = dragging;
+
+        dragging = null;
+
+        if (completed.type === "node") {
+            if (completed.moved) {
+                try {
+                    save(POSITIONS_KEY, positions);
+
+                } catch {
+                    $("networkStatus").textContent =
+                        "Unable to save positions.";
+                }
+
+            } else {
+                selectPerson(completed.id);
+            }
+        }
+
+        if (svg.hasPointerCapture(event.pointerId)) {
+            svg.releasePointerCapture(event.pointerId);
+        }
     });
-    svg.addEventListener("pointercancel",()=>dragging=null);
-    svg.addEventListener("wheel",event=>{
+
+
+    /* Stops dragging if the pointer is interrupted */
+    svg.addEventListener("pointercancel", () => {
+        dragging = null;
+    });
+
+
+    /* Allows scrolling to zoom in and out */
+    svg.addEventListener("wheel", event => {
         event.preventDefault();
-        const p=svgPoint(event);
-        zoom(event.deltaY<0?1.12:.89,p.x,p.y);
-    },{passive:false});
+
+        const p = svgPoint(event);
+
+        zoom(
+            event.deltaY < 0 ? 1.12 : 0.89,
+            p.x,
+            p.y
+        );
+
+    }, { passive: false });
 }
+
+
+/* Refreshes the network display */
 function renderNetwork() {
     renderStats();
     renderConnections();
-    const selected=$("pathTarget").value;
-    const target=$("pathTarget");
+
+    const target = $("pathTarget");
+    const selected = target.value;
+
     target.replaceChildren();
-    const placeholder=element("option","Select a person");
-    placeholder.value="";
+
+    const placeholder = element(
+        "option",
+        "Select a person"
+    );
+
+    placeholder.value = "";
+
     target.appendChild(placeholder);
-    people.filter(p=>!p.isSelf).forEach(p=>{
-        const option=element("option",p.name);
-        option.value=p.id;
-        target.appendChild(option);
-    });
-    if(person(selected))target.value=selected;
+
+
+    /* Updates the introduction history dropdown */
+    people.filter(p => !p.isSelf)
+        .forEach(p => {
+            const option = element("option", p.name);
+
+            option.value = p.id;
+
+            target.appendChild(option);
+        });
+
+    if (person(selected)) {
+        target.value = selected;
+    }
+
     renderGraph();
 }
-$("sidebarToggle").onclick=()=>document.querySelector(".sidebar").classList.toggle("collapsed");
-$("createOrgForm").onsubmit=createOrganization;
-$("joinArtistForm").onsubmit=joinArtist;
-$("joinAdminForm").onsubmit=joinAdmin;
-$("networkSearch").oninput=renderGraph;
-$("networkFilter").onchange=renderGraph;
-$("addConnectionBtn").onclick=()=>openConnection();
-$("closeModal").onclick=closeConnection;
-$("cancelModal").onclick=closeConnection;
-$("connectionForm").onsubmit=saveConnection;
-$("deleteConnectionBtn").onclick=deleteConnection;
-$("findPathBtn").onclick=traceHistory;
-$("clearPathBtn").onclick=()=>{
-    highlightedPath=[];
-    $("pathResult").textContent="Select someone to view their introduction history.";
+
+
+/* Sidebar toggle */
+$("sidebarToggle").onclick = () => {
+    document.querySelector(".sidebar")
+        .classList.toggle("collapsed");
+};
+
+
+/* Organization forms */
+$("createOrgForm").onsubmit = createOrganization;
+
+$("joinArtistForm").onsubmit = joinArtist;
+
+$("joinAdminForm").onsubmit = joinAdmin;
+
+
+/* Network search and relationship filter */
+$("networkSearch").oninput = renderGraph;
+
+$("networkFilter").onchange = renderGraph;
+
+
+/* Connection management buttons */
+$("addConnectionBtn").onclick = () => {
+    openConnection();
+};
+
+$("closeModal").onclick = closeConnection;
+
+$("cancelModal").onclick = closeConnection;
+
+$("connectionForm").onsubmit = saveConnection;
+
+$("deleteConnectionBtn").onclick = deleteConnection;
+
+
+/* Introduction history buttons */
+$("findPathBtn").onclick = traceHistory;
+
+$("clearPathBtn").onclick = () => {
+    highlightedPath = [];
+
+    $("pathResult").textContent =
+        "Select someone to view their introduction history.";
+
     renderGraph();
 };
-$("zoomIn").onclick=()=>zoom(1.2);
-$("zoomOut").onclick=()=>zoom(.8);
-$("zoomReset").onclick=()=>{
-    view={x:0,y:0,scale:1};
+
+
+/* Zoom buttons */
+$("zoomIn").onclick = () => {
+    zoom(1.2);
+};
+
+$("zoomOut").onclick = () => {
+    zoom(0.8);
+};
+
+$("zoomReset").onclick = () => {
+    view = {
+        x: 0,
+        y: 0,
+        scale: 1
+    };
+
     updateView();
 };
-$("connectionModal").onclick=event=>{
-    if(event.target===$("connectionModal"))closeConnection();
+
+
+/* Closes the connection form when clicking outside */
+$("connectionModal").onclick = event => {
+    if (event.target === $("connectionModal")) {
+        closeConnection();
+    }
 };
-document.addEventListener("keydown",event=>{
-    if(event.key==="Escape")closeConnection();
+
+
+/* Closes the connection form using the Escape key */
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeConnection();
+    }
 });
+
+
+/* Loads updated information when the page opens */
 window.addEventListener("pageshow", async () => {
     try {
         await loadNetwork();
+
         renderNetwork();
+
     } catch (error) {
         console.error(error);
-        $("networkStatus").textContent = "Unable to load network.";
+
+        $("networkStatus").textContent =
+            "Unable to load network.";
     }
 
     try {
         await loadOrganizations();
+
     } catch (error) {
         console.error(error);
+
         status("Unable to load organizations.");
     }
 });
 
+
+/* Refreshes information when browser storage changes */
 window.addEventListener("storage", async () => {
     try {
         await loadNetwork();
+
         renderNetwork();
+
         await loadOrganizations();
+
     } catch (error) {
         console.error(error);
     }
 });
 
+
+/* Runs when the page first loads */
+setupOrganizationCards();
 setupGraph();
 renderOrganizations();
+
 </script>
+
 <script src="js/profile-dropdown.js"></script>
+
 </body>
 </html>

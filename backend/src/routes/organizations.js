@@ -432,6 +432,45 @@ async function getArtistAccess(orgId, userId, artistEmail) {
     return rows[0];
 }
 
+// Verify permission to edit artist CRM records
+async function getArtistEditAccess(
+    orgId,
+    userId,
+    artistEmail,
+    category
+) {
+    const categories = [
+        "contacts",
+        "projects",
+        "bookings",
+        "opportunities",
+        "revenue"
+    ];
+
+    if (!categories.includes(category)) {
+        throw httpError(400, "Invalid category");
+    }
+
+    const access = await getArtistAccess(
+        orgId,
+        userId,
+        artistEmail
+    );
+
+    if (access.is_owner && category === "contacts") {
+        throw httpError(403, "Artist contacts are private");
+    }
+
+    if (
+        !access.is_owner &&
+        access.permissions?.[category] !== "edit"
+    ) {
+        throw httpError(403, "Editing permission denied");
+    }
+
+    return access;
+}
+
 // Get an artist's permissions
 router.get("/:id/permissions", asyncHandler(async (req, res) => {
     const access = await getArtistAccess(
@@ -574,6 +613,304 @@ router.get("/:id/artist/:category", asyncHandler(async (req, res) => {
         category,
         permission: access.is_owner ? "edit" : permission,
         records: rows
+    });
+}));
+
+// Edit authorized artist CRM records
+router.put("/:id/artist/:category/:recordId", asyncHandler(async (req, res) => {
+    const category = req.params.category;
+
+    const configurations = {
+        contacts: {
+            table: "contacts",
+            fields: {
+                name: "name",
+                stageName: "stage_name",
+                role: "role",
+                company: "company",
+                genres: "genres",
+                email: "email",
+                phone: "phone",
+                socials: "socials",
+                location: "location",
+                relationshipStatus: "relationship_status",
+                notes: "notes"
+            }
+        },
+        projects: {
+            table: "projects",
+            fields: {
+                title: "title",
+                type: "type",
+                status: "status",
+                deadline: "deadline",
+                notes: "notes",
+                fee: "fee",
+                paymentStatus: "payment_status"
+            }
+        },
+        bookings: {
+            table: "bookings",
+            fields: {
+                title: "title",
+                venueName: "venue_name",
+                venueCity: "venue_city",
+                startsAt: "starts_at",
+                status: "status",
+                fee: "fee",
+                notes: "notes",
+                category: "category"
+            }
+        },
+        opportunities: {
+            table: "opportunities",
+            fields: {
+                title: "title",
+                type: "type",
+                source: "source",
+                stage: "stage",
+                deadline: "deadline",
+                notes: "notes",
+                estimatedValue: "estimated_value",
+                organization: "organization",
+                opportunityLink: "opportunity_link"
+            }
+        },
+        revenue: {
+            table: "transactions",
+            fields: {
+                kind: "kind",
+                amount: "amount",
+                description: "description",
+                dueDate: "due_date",
+                category: "category",
+                date: "transaction_date",
+                method: "payment_method",
+                notes: "notes",
+                status: "payment_status"
+            }
+        }
+    };
+
+    if (!Object.prototype.hasOwnProperty.call(configurations, category)) {
+        throw httpError(400, "Invalid category");
+    }
+
+    const access = await getArtistEditAccess(
+        req.params.id,
+        req.user.id,
+        req.body.email,
+        category
+    );
+
+    const config = configurations[category];
+    const updates = req.body.updates;
+
+    if (!updates || typeof updates !== "object" || Array.isArray(updates)) {
+        throw httpError(400, "Invalid updates");
+    }
+
+    // Reject unauthorized fields and invalid value types
+    for (const [key, value] of Object.entries(updates)) {
+        if (!Object.prototype.hasOwnProperty.call(config.fields, key)) {
+            throw httpError(400, "Invalid field: " + key);
+        }
+
+        if (
+            value !== null &&
+            typeof value !== "string" &&
+            typeof value !== "number"
+        ) {
+            throw httpError(400, "Invalid value: " + key);
+        }
+    }
+
+    // Validate required text fields
+    const requiredFields = {
+        contacts: ["name"],
+        projects: ["title"],
+        bookings: ["title"],
+        opportunities: ["title"],
+        revenue: ["description"]
+    };
+
+    for (const key of requiredFields[category]) {
+        if (
+            updates[key] !== undefined &&
+            (
+                typeof updates[key] !== "string" ||
+                !updates[key].trim()
+            )
+        ) {
+            throw httpError(400, key + " is required");
+        }
+    }
+
+    // Validate category-specific statuses
+    const allowedStatuses = {
+        projects: [
+            "Not Started",
+            "In Progress",
+            "On Hold",
+            "Completed"
+        ],
+        bookings: [
+            "Inquiry",
+            "Pending",
+            "Confirmed",
+            "Completed",
+            "Cancelled"
+        ],
+        revenue: [
+            "Paid",
+            "Pending",
+            "Overdue",
+            "Cancelled"
+        ]
+    };
+
+    if (
+        allowedStatuses[category] &&
+        updates.status !== undefined &&
+        !allowedStatuses[category].includes(updates.status)
+    ) {
+        throw httpError(400, "Invalid status");
+    }
+
+    // Validate opportunity stages
+    if (
+        category === "opportunities" &&
+        updates.stage !== undefined &&
+        ![
+            "Just Found",
+            "Applied",
+            "Under Review",
+            "Accepted",
+            "Booked",
+            "Rejected"
+        ].includes(updates.stage)
+    ) {
+        throw httpError(400, "Invalid opportunity stage");
+    }
+
+    // Validate transaction type
+    if (
+        category === "revenue" &&
+        updates.kind !== undefined &&
+        !["income", "expense"].includes(updates.kind)
+    ) {
+        throw httpError(400, "Invalid transaction type");
+    }
+
+    // Validate monetary values
+    for (const key of ["fee", "amount", "estimatedValue"]) {
+        if (updates[key] === undefined) continue;
+
+        const value = updates[key];
+
+        if (value === null || String(value).trim() === "") {
+            if (key === "amount") {
+                throw httpError(400, "Amount is required");
+            }
+            continue;
+        }
+
+        if (
+            !Number.isFinite(Number(value)) ||
+            Number(value) < 0
+        ) {
+            throw httpError(400, "Invalid monetary value");
+        }
+    }
+
+    const sets = [];
+    const values = [];
+
+    // Build the update using approved database columns
+    for (const [field, column] of Object.entries(config.fields)) {
+        if (updates[field] !== undefined) {
+            const value = updates[field];
+
+            values.push(
+                typeof value === "string" && !value.trim()
+                    ? null
+                    : value
+            );
+
+            sets.push(`${column} = $${values.length}`);
+        }
+    }
+
+    // Keep transaction payment status synchronized
+    if (
+        category === "revenue" &&
+        updates.status !== undefined
+    ) {
+        values.push(updates.status === "Paid");
+        sets.push(`paid = $${values.length}`);
+    }
+
+    if (!sets.length) {
+        throw httpError(400, "Nothing to update");
+    }
+
+    values.push(
+        req.params.recordId,
+        access.artist_id,
+        req.params.id,
+        req.user.id,
+        category
+    );
+
+    const n = values.length;
+
+    // Verify permissions again during the database update
+    const { rows } = await db.query(
+        `UPDATE ${config.table} r
+         SET ${sets.join(", ")}
+         WHERE r.id = $${n - 4}
+         AND r.user_id = $${n - 3}
+         AND EXISTS (
+             SELECT 1
+             FROM organization_members m
+             JOIN organizations o
+                 ON o.id = m.organization_id
+             WHERE m.organization_id = $${n - 2}
+             AND m.user_id = r.user_id
+             AND m.member_role = 'artist'
+             AND (
+                 (
+                     o.owner_id = $${n - 1}
+                     AND $${n}::text <> 'contacts'
+                 )
+                 OR (
+                     o.owner_id <> $${n - 1}
+                     AND m.permissions->>($${n}::text) = 'edit'
+                     AND EXISTS (
+                         SELECT 1
+                         FROM organization_assignments a
+                         JOIN organization_members am
+                             ON am.organization_id = a.organization_id
+                             AND am.user_id = a.admin_id
+                         WHERE a.organization_id = m.organization_id
+                         AND a.artist_id = m.user_id
+                         AND a.admin_id = $${n - 1}
+                         AND am.member_role = 'admin'
+                     )
+                 )
+             )
+         )
+         RETURNING r.id`,
+        values
+    );
+
+    if (!rows.length) {
+        throw httpError(404, "Record not found or access denied");
+    }
+
+    res.json({
+        id: rows[0].id,
+        message: "Record updated successfully"
     });
 }));
 
