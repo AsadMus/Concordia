@@ -1,57 +1,223 @@
+
 # ConChordia Backend
 
-Node.js + Express REST API with PostgreSQL. It also serves the pages in `frontend/`, so the whole app runs from one address: **http://localhost:3000**.
+The ConChordia backend provides a REST API using Node.js,
+Express.js, and PostgreSQL.
 
-## Setup
+The backend also serves the frontend application at:
 
-See the step-by-step guide in the [main README](../README.md).
+http://localhost:3000
 
-## Project layout
+## Installation
 
-```
+See the [main README](../README.md) for complete installation
+and configuration instructions.
+
+## Available Commands
+
+| Command | Description |
+|---|---|
+| npm install | Install backend dependencies |
+| npm start | Start the application |
+| npm run dev | Start with automatic server restarts |
+| npm run db:init | Initialize database tables |
+| npm run db:seed | Populate demonstration data |
+
+WARNING: The database initialization command deletes existing
+application tables. Only use it for a new database or an
+intentional reset.
+
+## Backend Structure
+
+```text
 backend/
-  sql/schema.sql          all tables (users, contacts, projects, bookings, follow_ups,
-                          interactions, opportunities, transactions, connections)
-  src/server.js           app setup + route mounting
-  src/middleware/auth.js  JWT check -> req.user.id / req.user.role
-  src/middleware/errors.js asyncHandler, httpError, DB error -> JSON
-  src/routes/auth.js      DONE  signup / login / me
-  src/routes/contacts.js  DONE  full CRUD: the pattern to copy
-  src/routes/*.js         TODO  stubs that return 501 until built
-../frontend/js/api.js     front-end fetch helper (token handling included)
+    sql/
+        schema.sql
+    src/
+        db/
+        middleware/
+        routes/
+        server.js
+    .env.example
+    package.json
+    README.md
 ```
 
-## How auth works
+## Authentication
 
-`POST /api/auth/login` with `{ "login": "<email or phone>", "password": "..." }` returns `{ token, user }`.
-Every other `/api/*` request must send the header `Authorization: Bearer <token>`. `js/api.js` handles this for you.
+ConChordia uses JSON Web Tokens for authentication and bcryptjs
+for password hashing.
 
-**Front-end pages:** every logged-in page has `<script src="js/api.js"></script><script>api.requireLogin();</script>` in its `<head>`, so it bounces to login.html without a valid token. Any link with a `data-logout` attribute logs the user out.
+The login endpoint returns an authentication token and user
+information.
 
-**Rule for every route:** each query must include `user_id = req.user.id`. That's how one artist can't see another's data (success criterion #6).
+Protected API requests include the following HTTP header:
 
-## API
-
-| Status | Endpoint | Page |
-|---|---|---|
-| DONE | `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/me` | signup / login |
-| DONE | `PUT /api/auth/me` (profile: name, email, phone, stageName, genres, location, bio, socials), `PUT /api/auth/password` | artist-profile.html / settings |
-| DONE | `GET/POST /api/contacts`, `GET/PUT/DELETE /api/contacts/:id` (`?search=&role=&status=`) | contacts.html |
-| TODO | `/api/projects` + `/:id/collaborators` | projects.html |
-| TODO | `/api/bookings` + `/:id/performers` | calendar.html |
-| TODO | `/api/follow-ups`, `/api/interactions` | calendar / contact detail |
-| TODO | `/api/opportunities` + `PATCH /:id/stage` | opportunities.html |
-| TODO | `/api/transactions` + `GET /summary` | revenue.html |
-| TODO | `/api/network` | network.html |
-| TODO | `/api/dashboard` | dashboard.html |
-| TODO | `/api/admin/users` | admin |
-
-Each stub file has comments at the top describing exactly what it should return.
-
-## Quick test without the front end
-
-Use Thunder Client / Postman, or:
-```bash
-curl -X POST localhost:3000/api/auth/login -H "Content-Type: application/json" \
-  -d '{"login":"demo@conchordia.test","password":"password123"}'
+```http
+Authorization: Bearer YOUR_TOKEN
 ```
+
+The frontend API helper in frontend/js/api.js handles
+authenticated requests and session management.
+
+## API Overview
+
+| Endpoint | Purpose |
+|---|---|
+| /api/auth/signup | Account registration |
+| /api/auth/login | Account authentication |
+| /api/auth/me | Retrieve and update account information |
+| /api/auth/password | Change account password |
+| /api/contacts | Contact management |
+| /api/projects | Project and collaboration management |
+| /api/bookings | Calendar and booking management |
+| /api/opportunities | Opportunity pipeline management |
+| /api/transactions | Revenue and expense management |
+| /api/transactions/summary | Financial summary |
+| /api/network | Professional network management |
+| /api/organizations | Team and collective management |
+
+The CRM routes support record retrieval and modification through
+the applicable GET, POST, PUT, PATCH, and DELETE methods.
+
+## Organization Access
+
+Organizations support three membership and management roles:
+
+- Owner
+- Administrator
+- Artist
+
+Owners manage organization memberships and administrator
+assignments.
+
+Administrators are assigned to specific artists and access
+their CRM records according to organization permissions.
+
+Artist CRM permissions include:
+
+- Contacts
+- Projects
+- Bookings
+- Opportunities
+- Revenue
+
+Permission levels are none, view, and edit.
+
+Owners cannot access artist contact records. Assigned
+administrators may access contacts when authorized.
+
+## Artist CRM Endpoints
+
+Retrieve authorized artist records:
+
+```http
+GET /api/organizations/:id/artist/:category?email=ARTIST_EMAIL
+```
+
+Update an authorized artist record:
+
+```http
+PUT /api/organizations/:id/artist/:category/:recordId
+```
+
+The update request includes the artist email and the fields
+being updated.
+
+Retrieve artist permissions:
+
+```http
+GET /api/organizations/:id/permissions?email=ARTIST_EMAIL
+```
+
+Organization access and record ownership are checked by the
+backend before protected records are returned or modified.
+
+## Database
+
+The PostgreSQL schema is located at:
+
+```text
+sql/schema.sql
+```
+
+The database contains the following 15 tables:
+
+| Table | Purpose |
+|---|---|
+| users | Account and profile information |
+| password_resets | Password reset tokens |
+| contacts | Professional contacts |
+| contact_connections | Professional relationship connections |
+| projects | Music projects |
+| project_collaborators | Project collaborator relationships |
+| bookings | Bookings and calendar events |
+| booking_performers | Booking performer relationships |
+| follow_ups | Contact follow-up records |
+| interactions | Communication history |
+| opportunities | Professional opportunities |
+| transactions | Income and expenses |
+| organizations | Teams and collectives |
+| organization_members | Membership roles and permissions |
+| organization_assignments | Administrator-to-artist assignments |
+
+The schema uses primary keys, foreign keys, constraints, indexes,
+and cascading relationships.
+
+Some tables support planned or foundational functionality beyond
+the features currently exposed in the frontend.
+
+## Data Access and Security
+
+- Personal CRM records are scoped to the authenticated user.
+- Delegated artist access requires authorized organization
+  membership.
+- Administrator access is restricted to assigned artists.
+- Record updates require appropriate edit access.
+- Database queries use parameterized values.
+- Passwords are stored as hashes.
+- Database credentials and JWT secrets are configured through
+  environment variables.
+
+## Notification Integration
+
+The frontend notification module retrieves existing CRM records
+through authenticated API requests.
+
+Reminders are generated from booking dates, project deadlines,
+opportunity deadlines, follow-ups, and outstanding payments.
+
+No separate notification database table is required for the
+current implementation.
+
+## Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| PORT | Application server port |
+| DATABASE_URL | PostgreSQL connection string |
+| JWT_SECRET | Authentication token signing secret |
+| JWT_EXPIRES_IN | Authentication token lifetime |
+| SHOW_RESET_LINK | Development password reset link visibility |
+| APP_URL | Application base URL |
+
+Use .env.example as the configuration template.
+
+Never commit the actual .env file.
+
+## Development Notes
+
+The application currently uses a development password reset
+workflow. Production deployment would require additional
+configuration, including secure hosting, HTTPS, production
+secrets, and email delivery.
+
+Notification preferences and certain interface preferences are
+stored locally in the browser.
+
+## Academic Project
+
+ConChordia  
+California State University, San Bernardino  
+CSE 4050 - Web Application Development  
+Fall 2026

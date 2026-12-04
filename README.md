@@ -1,88 +1,340 @@
+
 # ConChordia
 
-A CRM for musicians and music professionals (CSE 4050 Web Application Development group project, Fall 2026).
+A Music Industry Customer Relationship Management System
 
+California State University, San Bernardino  
+CSE 4050 - Web Application Development  
+Fall 2026
+
+## Development Team
+
+- Lyss Advincula
+- Daniel Garibay
+- Asad Muscati
+- Juan Raya
+- Jacob Reynel
+
+## Project Overview
+
+ConChordia is a web-based customer relationship management
+system designed for independent artists, managers, and music
+industry professionals.
+
+The application centralizes professional contacts, collaborations,
+bookings, opportunities, financial records, and organization
+memberships into one platform.
+
+## Features
+
+- User registration and authentication
+- Artist and manager account types
+- Personalized dashboard
+- Professional profile management
+- Contact and relationship management
+- Project and collaboration tracking
+- Calendar and booking management
+- Calendar export in ICS format
+- Opportunity pipeline management
+- Revenue and expense tracking
+- Interactive professional network mapping
+- Team and collective management
+- Administrator assignments
+- Artist CRM access permissions
+- Manager calendars with individual artist filters
+- In-app deadline and payment notifications
+- Account settings and password management
+- Light, dark, and automatic themes
+
+## Technologies
+
+### Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+- SVG
+- REST API integration
+
+### Backend
+
+- Node.js
+- Express.js
+- PostgreSQL
+- JSON Web Tokens (JWT)
+- bcryptjs
+- dotenv
+- node-postgres (pg)
+
+### Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- pgAdmin
+- Chrome Developer Tools
+
+## Project Structure
+
+```text
+Concordia/
+    frontend/
+        images/
+        js/
+            api.js
+            profile-dropdown.js
+            notifications.js
+        dashboard.html
+        artist-profile.html
+        contacts.html
+        projects.html
+        calendar.html
+        opportunities.html
+        revenue.html
+        network.html
+        settings.html
+        style.css
+
+    backend/
+        sql/
+            schema.sql
+        src/
+            db/
+            middleware/
+            routes/
+            server.js
+        .env.example
+        package.json
+        README.md
+
+    README.md
 ```
-frontend/   HTML, CSS and js/api.js (the pages people see)
-backend/    Node.js + Express API and PostgreSQL database
+
+## Installation Instructions
+
+### 1. Install prerequisites
+
+- Node.js LTS: https://nodejs.org
+- PostgreSQL: https://www.postgresql.org/download/
+- Git: https://git-scm.com
+- pgAdmin
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/AsadMus/Concordia.git
+cd Concordia
+cd backend
 ```
-
-The backend serves the frontend, so the whole app runs at **http://localhost:3000**.
-
----
-
-## Run it on your computer (first time, ~15 min)
-
-### 1. Install these
-- **Node.js** (LTS version): https://nodejs.org
-- **PostgreSQL 16**: https://www.postgresql.org/download/
-  During install, set a password for the `postgres` user and **write it down**. Keep the default port (5432).
-- **Git** and **VS Code** if you don't have them.
-
-### 2. Get the code
-In VS Code: `Ctrl+Shift+P` → **Git: Clone** → paste `https://github.com/AsadMus/Concordia` → pick a folder → **Open**.
 
 ### 3. Create the database
-Open **pgAdmin** (installed with PostgreSQL), log in with your postgres password,
-right-click **Databases → Create → Database...**, name it `conchordia`, Save.
 
-### 4. Configure and install
-In VS Code open a terminal (`Ctrl+``) and run:
+Open pgAdmin and connect to your PostgreSQL server.
+
+Create a new database named:
+
+```text
+conchordia
+```
+
+### 4. Install dependencies
+
 ```bash
-cd backend
 npm install
-copy .env.example .env       # Mac/Linux: cp .env.example .env
-```
-Open `backend/.env` and replace the **second** `postgres` in `DATABASE_URL` with your postgres password:
-```
-DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/conchordia
 ```
 
-### 5. Create the tables and demo data
+On Windows PowerShell, use `npm.cmd install` if script
+execution is restricted.
+
+### 5. Configure environment variables
+
+Copy `.env.example` to `.env`.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS or Linux:
+
+```bash
+cp .env.example .env
+```
+
+Update the environment variables in `.env`:
+
+```env
+PORT=3000
+DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/conchordia
+JWT_SECRET=YOUR_LONG_RANDOM_SECRET
+JWT_EXPIRES_IN=7d
+SHOW_RESET_LINK=true
+APP_URL=http://localhost:3000
+```
+
+Replace YOUR_PASSWORD with your PostgreSQL password and
+YOUR_LONG_RANDOM_SECRET with a secure random secret.
+
+Never commit the .env file to GitHub.
+
+### 6. Initialize the database
+
+For a new, empty database only:
+
 ```bash
 npm run db:init
+```
+
+WARNING: Database initialization drops existing application
+tables. Do not run this command against a database containing
+records you want to preserve.
+
+Optional demonstration data:
+
+```bash
 npm run db:seed
 ```
 
-### 6. Start it
+### 7. Start the application
+
 ```bash
-npm run dev
+npm start
 ```
-Open **http://localhost:3000**. Demo login: `demo@conchordia.test` / `password123`.
-`npm run dev` restarts the server whenever you save a file. Stop it with `Ctrl+C`.
 
----
+Windows PowerShell alternative:
 
-## Every time after that
+```powershell
+npm.cmd start
+```
+
+Open the application in your browser:
+
+http://localhost:3000
+
+Create an artist or manager account using the registration page.
+
+## Running the Application Again
+
+After the initial installation, start the application with:
+
 ```bash
-git pull
 cd backend
-npm install          # only needed if package.json changed
-npm run db:init      # only if sql/schema.sql changed (this wipes your local data)
-npm run db:seed
-npm run dev
+npm start
 ```
 
-## Git workflow
-1. `git pull` before you start.
-2. Make a branch for your task: `git checkout -b contacts-page`
-3. Commit, push, and open a Pull Request on GitHub. Someone else reviews, then merge.
-4. Never commit `.env` (it's already in `.gitignore`).
+Do not initialize the database again during normal startup.
+
+## Account Types
+
+### Artist
+
+Artists can manage their professional profiles, contacts,
+projects, bookings, opportunities, revenue, and professional
+connections.
+
+Artists can also join teams and collectives through invitation
+codes.
+
+### Manager
+
+Managers can manage their own CRM records, create organizations,
+invite artists and administrators, and access authorized artist
+records.
+
+Manager calendars support individual artist filters and
+color-coded events.
+
+### Organization Administrator
+
+Administrators can access assigned artists according to their
+organization permissions.
+
+Permissions support three access levels:
+
+- None
+- View
+- Edit
+
+Organization ownership and administrator access are checked
+through the backend.
+
+Organization owners cannot access artist contact records.
+Assigned administrators may access contacts when authorized.
+
+## Application Architecture
+
+ConChordia uses a three-layer architecture:
+
+1. Presentation Layer: HTML, CSS, and JavaScript.
+2. Application Layer: Node.js and Express REST API.
+3. Data Layer: PostgreSQL relational database.
+
+The frontend communicates with the backend through authenticated
+HTTP requests. The backend validates requests, checks access
+permissions, and performs database operations.
+
+## Security
+
+- Password hashing using bcryptjs
+- JWT-based authentication
+- Authenticated API requests
+- User-specific CRM records
+- Organization membership and permission checks
+- Parameterized database queries
+- Environment variables for database credentials and secrets
+
+## Notifications
+
+The application generates in-app reminders from existing
+database records.
+
+Supported reminders include:
+
+- Upcoming bookings
+- Upcoming follow-ups
+- Upcoming and overdue project deadlines
+- Upcoming opportunity deadlines
+- Upcoming and overdue expense payments
+
+Notifications use a seven-day upcoming reminder window.
+
+Managers can receive reminders for authorized artist records.
+
+Notification preferences can be configured in Settings.
+
+## Current Limitations
+
+- Notification preferences are stored locally in the browser.
+- Notifications are in-app reminders rather than email or push
+  notifications.
+- Calendar events belonging to managed artists are read-only
+  within the manager calendar.
+- Password reset links use a development workflow rather than
+  an integrated email delivery service.
+- Local data backups do not replace PostgreSQL database backups.
+- Some privacy and appearance preferences are browser-local.
 
 ## Troubleshooting
-| Problem | Fix |
+
+| Problem | Solution |
 |---|---|
-| `password authentication failed` | Wrong password in `backend/.env` |
-| `database "conchordia" does not exist` | Do step 3 |
-| `ECONNREFUSED 5432` | PostgreSQL isn't running: open Windows Services, start `postgresql-x64-16` |
-| `EADDRINUSE 3000` | The server is already running in another terminal |
-| `npm` not recognized | Restart VS Code after installing Node.js |
-| Page says "Not implemented yet" | That API route is still a TODO |
+| Database authentication failed | Check DATABASE_URL in .env |
+| Database does not exist | Create the conchordia database |
+| PostgreSQL connection refused | Verify PostgreSQL is running |
+| Port 3000 already in use | Stop the existing server |
+| npm script execution restricted | Use npm.cmd on Windows |
+| Missing dependencies | Run npm install inside backend |
+| Changes are not visible | Refresh with Ctrl+Shift+R |
 
-## Optional: one shared database
-Each person has their own local database by default, and `schema.sql` in git keeps the table structure the same for everyone.
-If the team wants to share the same data, one person creates a free hosted Postgres (Neon, Supabase, or Azure Database for PostgreSQL)
-and shares its connection string. Everyone puts it in `DATABASE_URL` and skips steps 3 and 5. Only one person runs `db:init`, because it wipes the shared data.
-We'll need a hosted database for deployment anyway.
+## Repository
 
-More backend details (API list, auth, code pattern): [backend/README.md](backend/README.md)
+https://github.com/AsadMus/Concordia
+
+Additional backend documentation is available in
+[backend/README.md](backend/README.md).
+
+## Academic Project
+
+Developed for CSE 4050 - Web Application Development at
+California State University, San Bernardino, Fall 2026.

@@ -218,3 +218,60 @@ ON organizations(owner_id);
 
 CREATE INDEX IF NOT EXISTS idx_organization_members_user
 ON organization_members(user_id);
+
+/* Additional contact fields */
+ALTER TABLE contacts
+ADD COLUMN IF NOT EXISTS company VARCHAR(150);
+
+/* Additional project fields */
+ALTER TABLE projects
+ADD COLUMN IF NOT EXISTS fee NUMERIC,
+ADD COLUMN IF NOT EXISTS payment_status VARCHAR(30)
+    DEFAULT 'Not Applicable',
+ADD COLUMN IF NOT EXISTS manual_collaborators JSONB
+    DEFAULT '[]'::jsonb;
+
+/* Calendar event categories */
+ALTER TABLE bookings
+ADD COLUMN IF NOT EXISTS category VARCHAR(30)
+    DEFAULT 'Booking';
+
+/* Additional opportunity fields */
+ALTER TABLE opportunities
+ADD COLUMN IF NOT EXISTS estimated_value NUMERIC,
+ADD COLUMN IF NOT EXISTS organization TEXT,
+ADD COLUMN IF NOT EXISTS opportunity_link TEXT;
+
+/* Additional revenue fields */
+ALTER TABLE transactions
+ADD COLUMN IF NOT EXISTS category VARCHAR(100),
+ADD COLUMN IF NOT EXISTS transaction_date DATE,
+ADD COLUMN IF NOT EXISTS payment_method VARCHAR(50),
+ADD COLUMN IF NOT EXISTS notes TEXT,
+ADD COLUMN IF NOT EXISTS payment_status VARCHAR(30);
+
+/* Administrator and artist assignments */
+CREATE TABLE IF NOT EXISTS organization_assignments (
+    organization_id INT NOT NULL,
+    admin_id INT NOT NULL,
+    artist_id INT NOT NULL,
+    assigned_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+
+    PRIMARY KEY (organization_id, admin_id, artist_id),
+
+    FOREIGN KEY (organization_id, admin_id)
+        REFERENCES organization_members(organization_id, user_id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (organization_id, artist_id)
+        REFERENCES organization_members(organization_id, user_id)
+        ON DELETE CASCADE,
+
+    CHECK (admin_id <> artist_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_assignments_admin
+ON organization_assignments(organization_id, admin_id);
+
+CREATE INDEX IF NOT EXISTS idx_assignments_artist
+ON organization_assignments(organization_id, artist_id);
